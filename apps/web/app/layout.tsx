@@ -3,7 +3,7 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: "Phoenix OS",
-  description: "Your personal operating system for life, learning, and progress."
+  description: "An owner-controlled personal operating system for life, learning, and progress."
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
