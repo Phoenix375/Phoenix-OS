@@ -4,13 +4,13 @@ import { useState } from "react";
 import FocusList from "./focus-list";
 
 const modules = [
-  { id: "overview", label: "Overview", icon: "◫", description: "Your whole life, in view." },
-  { id: "academics", label: "Academics", icon: "▤", description: "Your academic command centre, powered by NEXORA." },
-  { id: "finance", label: "Finance", icon: "◈", description: "Understand and organise your money." },
-  { id: "career", label: "Career", icon: "↗", description: "Build momentum toward your next opportunity." },
-  { id: "personal", label: "Personal", icon: "✳", description: "Goals, habits, and personal growth." },
-  { id: "life", label: "Life", icon: "⌂", description: "Bring everyday plans into one place." },
-  { id: "analytics", label: "Analytics", icon: "▥", description: "Find patterns across your progress." }
+  { id: "overview", label: "Overview", icon: "⌂", detail: "Your life, in one view", status: "HOME" },
+  { id: "personal", label: "Personal", icon: "✧", detail: "Identity, goals and habits", status: "FOUNDATION" },
+  { id: "academics", label: "Academics", icon: "▤", detail: "Learning and NEXORA", status: "INTEGRATION PENDING" },
+  { id: "finance", label: "Finance", icon: "◈", detail: "Money and decisions", status: "COMING INTO FOCUS" },
+  { id: "career", label: "Career", icon: "↗", detail: "Work and opportunities", status: "COMING INTO FOCUS" },
+  { id: "life", label: "Life", icon: "◷", detail: "Plans and everyday life", status: "COMING INTO FOCUS" },
+  { id: "analytics", label: "Insights", icon: "⌁", detail: "Patterns and progress", status: "COMING INTO FOCUS" },
 ] as const;
 
 type ModuleId = (typeof modules)[number]["id"];
@@ -18,115 +18,78 @@ type ModuleId = (typeof modules)[number]["id"];
 export default function Home() {
   const [active, setActive] = useState<ModuleId>("overview");
   const [assistantOpen, setAssistantOpen] = useState(false);
+  const [mobileNavOpen, setMobileNavOpen] = useState(false);
   const current = modules.find((item) => item.id === active) ?? modules[0];
 
   return (
-    <main className="shell">
-      <aside className="sidebar">
-        <a className="brand" href="#" onClick={() => setActive("overview")} aria-label="Phoenix OS home">
-          <span className="brand-mark">P</span>
-          <span><strong>PHOENIX</strong><small>PERSONAL OS</small></span>
+    <main className="phoenix-shell">
+      <aside className={mobileNavOpen ? "sidebar sidebar-open" : "sidebar"}>
+        <a className="brand" href="#" onClick={(event) => { event.preventDefault(); setActive("overview"); setMobileNavOpen(false); }}>
+          <span className="brand-symbol"><span>✳</span></span>
+          <span className="brand-copy"><strong>PHOENIX</strong><small>PERSONAL OPERATING SYSTEM</small></span>
         </a>
-
-        <div className="workspace-label">WORKSPACE</div>
-        <nav className="navigation" aria-label="Main navigation">
+        <div className="side-label">YOUR SPACE</div>
+        <nav className="side-nav" aria-label="Main navigation">
           {modules.map((item) => (
-            <button
-              className={active === item.id ? "nav-item active" : "nav-item"}
-              key={item.id}
-              onClick={() => setActive(item.id)}
-              type="button"
-            >
-              <span className="nav-icon" aria-hidden="true">{item.icon}</span>
-              <span>{item.label}</span>
-              {item.id === "academics" && <span className="nav-tag">NEXORA</span>}
+            <button key={item.id} type="button" className={active === item.id ? "side-link selected" : "side-link"} onClick={() => { setActive(item.id); setMobileNavOpen(false); }}>
+              <span className="side-icon">{item.icon}</span><span>{item.label}</span>
+              {item.id === "academics" && <span className="side-badge">NEXORA</span>}
             </button>
           ))}
         </nav>
-
-        <div className="sidebar-bottom">
-          <div className="connection"><span className="status-dot" /> Platform foundation</div>
-          <div className="profile">
-            <div className="avatar">P</div>
-            <div><strong>Your workspace</strong><small>Personal account</small></div>
-            <span className="profile-menu">···</span>
-          </div>
-        </div>
+        <div className="sidebar-spacer" />
+        <button type="button" className="side-ai" onClick={() => setAssistantOpen(true)}>
+          <span className="side-ai-orb">✳</span><span><strong>Talk to Phoenix</strong><small>Your personal intelligence</small></span><span className="side-ai-arrow">↗</span>
+        </button>
+        <div className="sidebar-profile"><div className="profile-avatar">P</div><div><strong>Your workspace</strong><small>Personal space</small></div><span className="profile-more">•••</span></div>
+        <div className="sidebar-foot">PRIVATE BY DESIGN <span>·</span> PHOENIX OS</div>
       </aside>
 
-      <section className="main-area">
+      <section className="main-shell">
         <header className="topbar">
-          <div className="breadcrumb">PHOENIX OS <span>/</span> {current.label.toUpperCase()}</div>
-          <div className="top-actions">
-            <span className="environment"><i /> DEVELOPMENT</span>
-            <button className="ai-trigger" onClick={() => setAssistantOpen(true)} type="button">
-              <span className="sparkle">✳</span> Ask Phoenix AI <kbd>⌘ K</kbd>
-            </button>
-          </div>
+          <div className="topbar-left"><button className="mobile-menu" onClick={() => setMobileNavOpen(!mobileNavOpen)} aria-label="Toggle navigation">☰</button><span className="top-context">YOUR SPACE <i>/</i> {current.label.toUpperCase()}</span></div>
+          <div className="topbar-right"><span className="system-status"><i /> SYSTEM FOUNDATION</span><button className="top-ai" onClick={() => setAssistantOpen(true)}><span>✳</span> Open Phoenix AI <kbd>⌘ K</kbd></button></div>
         </header>
 
-        <div className="content">
-          <div className="welcome-row">
-            <div>
-              <p className="eyebrow">YOUR LIFE, CONNECTED</p>
-              <h1>{active === "overview" ? "A clearer view of everything." : current.label}</h1>
-              <p className="subheading">{active === "overview" ? "One workspace for the things that move your life forward." : current.description}</p>
-            </div>
-            <div className="date-chip">YOUR WORKSPACE <span>FOUNDATION PREVIEW</span></div>
-          </div>
-
+        <div className="page-content">
           {active === "overview" ? (
             <>
-              <div className="hero-card">
-                <div className="hero-copy">
-                  <span className="hero-kicker">THE BIG PICTURE</span>
-                  <h2>Make room for<br /><em>what matters.</em></h2>
-                  <p>Phoenix brings your academics, finances, career, and everyday life into one thoughtful system.</p>
-                  <button className="hero-button" onClick={() => setAssistantOpen(true)} type="button">Meet Phoenix AI <span>↗</span></button>
-                </div>
-                <div className="orbit-art" aria-hidden="true">
-                  <div className="orbit orbit-one" /><div className="orbit orbit-two" /><div className="orbit orbit-three" />
-                  <div className="orbit-core">P<span>✳</span></div>
-                  <i className="orbit-node node-one" /><i className="orbit-node node-two" /><i className="orbit-node node-three" />
-                </div>
-                <div className="hero-index">01 — 07</div>
-              </div>
+              <div className="welcome-line"><div><div className="overline">WEDNESDAY · YOUR PERSONAL SPACE</div><h1>Your life, <em>in sync.</em></h1><p className="welcome-sub">A clearer picture of where you are, what matters, and what comes next.</p></div><div className="date-stamp"><span>PHOENIX OS</span><strong>01 <i>/</i> 07</strong><small>CONNECTED DOMAINS</small></div></div>
 
-              <FocusList />
+              <section className="twin-hero">
+                <div className="twin-copy"><div className="live-label"><span className="pulse-dot" /> THE PERSONAL INTELLIGENCE LAYER</div><h2>Meet the intelligence<br/>that grows <em>with you.</em></h2><p>Phoenix is being built to understand your world, connect the details across your life, and help you move with intention.</p><button className="primary-action" onClick={() => setAssistantOpen(true)}>Enter your AI space <span>↗</span></button><div className="hero-footnote"><span>01</span> PERSONAL DIGITAL TWIN <b>·</b> OWNER-CONTROLLED</div></div>
+                <div className="twin-visual" aria-label="Abstract visual representation of a personal digital twin">
+                  <div className="visual-grid" /><div className="visual-ring ring-a" /><div className="visual-ring ring-b" /><div className="visual-ring ring-c" />
+                  <div className="twin-aura" /><div className="twin-figure"><div className="figure-head" /><div className="figure-neck" /><div className="figure-body" /><div className="figure-core">✳</div></div>
+                  <div className="visual-node node-a">MEMORY</div><div className="visual-node node-b">IDENTITY</div><div className="visual-node node-c">INTELLIGENCE</div>
+                  <div className="visual-caption"><span>PHOENIX / TWIN CORE</span><strong>01.0</strong></div>
+                </div>
+              </section>
 
-              <div className="section-heading"><div><p className="eyebrow">YOUR SYSTEM</p><h2>Seven parts. One direction.</h2></div><span>MODULES</span></div>
-              <div className="module-grid">
+              <div className="section-top"><div><div className="overline">YOUR OPERATING SYSTEM</div><h2>Everything, connected.</h2></div><span>01 — 07 / DOMAINS</span></div>
+              <div className="domain-grid">
                 {modules.slice(1).map((item, index) => (
-                  <button className="module-card" key={item.id} onClick={() => setActive(item.id)} type="button">
-                    <div className="module-card-top"><span className="module-symbol">{item.icon}</span><span className="module-number">0{index + 2}</span></div>
-                    <strong>{item.label}</strong><p>{item.description}</p><span className="card-arrow">↗</span>
+                  <button className="domain-card" key={item.id} onClick={() => setActive(item.id)}>
+                    <div className="domain-top"><span className="domain-icon">{item.icon}</span><span className="domain-index">0{index + 2}</span></div>
+                    <strong>{item.label}</strong><p>{item.detail}</p><div className="domain-bottom"><span>{item.status}</span><b>↗</b></div>
                   </button>
                 ))}
               </div>
+
+              <div className="workspace-grid"><div className="workspace-main"><FocusList /></div><aside className="insight-card"><div className="overline">THE PHOENIX PRINCIPLE</div><div className="insight-mark">“</div><h3>A system that sees the whole picture helps you make better moves.</h3><p>Your information should work together — not live in disconnected apps.</p><span className="insight-line" /></aside></div>
+              <footer className="page-footer"><span>PHOENIX OS <b>·</b> YOUR LIFE, CONNECTED</span><span>EARLY FOUNDATION <i>·</i> LIVE DATA CONNECTIONS NOT YET ENABLED</span></footer>
             </>
           ) : (
-            <div className="module-placeholder">
-              <span className="placeholder-icon">{current.icon}</span>
-              <p className="eyebrow">MODULE FOUNDATION</p>
-              <h2>{current.label} is ready for its build phase.</h2>
-              <p>{active === "academics" ? "NEXORA remains the source of truth for courses, materials, assessments, and academic progress. The live connection is pending identity and API verification." : "This module has a defined place in Phoenix OS. Its data model, workflows, and permissions will be implemented in a dedicated phase."}</p>
-              {active === "academics" && <span className="pending-label"><i /> NEXORA INTEGRATION PENDING</span>}
-            </div>
+            <section className="module-view"><div className="module-breadcrumb">YOUR SPACE / {current.label.toUpperCase()}</div><div className="module-view-icon">{current.icon}</div><div className="overline">{current.status}</div><h1>{current.label}<em>, in focus.</em></h1><p>{current.detail}. This domain is part of the Phoenix OS architecture. Its workflows and secure data connections are being built in stages.</p><div className="module-view-panel"><span className="panel-orb">✳</span><div><strong>This domain is being prepared.</strong><p>Its tools will connect to your Personal AI while keeping your information under your control.</p></div></div><button className="back-home" onClick={() => setActive("overview")}>← Back to your overview</button></section>
           )}
-
-          <footer className="footer"><span>PHOENIX OS <b>·</b> BUILT FOR A LIFE IN MOTION</span><span>FOUNDATION PREVIEW · NOT YET CONNECTED TO LIVE DATA</span></footer>
         </div>
       </section>
 
-      {assistantOpen && (
-        <div className="assistant-backdrop" onClick={() => setAssistantOpen(false)}>
-          <section className="assistant-panel" onClick={(event) => event.stopPropagation()} aria-label="Phoenix AI workspace">
-            <div className="assistant-header"><div className="assistant-title"><span className="assistant-mark">✳</span><div><strong>Phoenix AI</strong><small>YOUR CROSS-MODULE ASSISTANT</small></div></div><button className="close-button" onClick={() => setAssistantOpen(false)} type="button" aria-label="Close assistant">×</button></div>
-            <div className="assistant-body"><p className="eyebrow">A NEW PERSPECTIVE</p><h2>Let&apos;s bring it<br /><em>all together.</em></h2><p>Phoenix AI will help you understand your information across modules, find patterns, and take action with your permission.</p><div className="assistant-note"><span>✳</span><div><strong>Workspace foundation</strong><p>AI connections and personal data access are not enabled yet. No messages are sent to an AI service in this preview.</p></div></div></div>
-            <div className="assistant-compose"><div className="compose-placeholder">Phoenix AI is not connected yet…</div><button type="button" disabled aria-label="Send message">↑</button><small>AI CONNECTIVITY PENDING · YOUR DATA STAYS UNTOUCHED</small></div>
-          </section>
-        </div>
-      )}
+      {assistantOpen && <div className="assistant-scrim" onClick={() => setAssistantOpen(false)}><section className="assistant-window" onClick={(event) => event.stopPropagation()} aria-label="Phoenix Personal AI">
+        <div className="assistant-top"><div className="assistant-identity"><span className="assistant-orb">✳</span><div><strong>Phoenix <i>Personal AI</i></strong><small>YOUR PERSONAL INTELLIGENCE</small></div></div><button onClick={() => setAssistantOpen(false)} aria-label="Close Phoenix AI">×</button></div>
+        <div className="assistant-content"><div className="assistant-presence"><div className="presence-ring"><span>✳</span></div><div className="presence-caption"><span>PERSONAL TWIN INTERFACE</span><b>FOUNDATION MODE</b></div></div><div className="overline">A NEW KIND OF PERSONAL AI</div><h2>Built to understand<br/><em>your whole world.</em></h2><p>Phoenix is designed to become your owner-controlled digital twin — learning from the information you choose to share, connecting your domains, and helping you take action.</p><div className="capability-list"><div><span>01</span><b>Personal memory</b><small>Knowledge that compounds</small></div><div><span>02</span><b>Connected intelligence</b><small>Context across your domains</small></div><div><span>03</span><b>Approved actions</b><small>Assistance with your permission</small></div></div><div className="connection-notice"><i /> AI SERVICE NOT CONNECTED YET. THIS PREVIEW DOES NOT SEND YOUR DATA.</div></div>
+        <div className="assistant-bottom"><div className="disabled-compose">Your Personal AI connection is being prepared… <span>↑</span></div><small>OWNER-CONTROLLED MEMORY <b>·</b> PERMISSION-BASED ACTIONS</small></div>
+      </section></div>}
     </main>
   );
 }
