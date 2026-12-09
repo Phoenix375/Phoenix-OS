@@ -157,3 +157,15 @@ This is a useful positive baseline, not a complete penetration test or proof of 
 **Proceed now:** build the Phoenix OS Academics navigation/entry-point shell and shared UI foundations, clearly marking the integration as pending until the verified NEXORA URL is known.
 
 **Do not proceed yet:** live academic data, cross-project SSO, direct database access, write actions, or Phoenix AI access to academic records. The evidence needed to design those safely has not yet been verified.
+
+
+## 12. Vercel deployment audit snapshot (2026-12-09)
+
+A Vercel project named `nexora-dashboard` is now present and linked to the `Phoenix375/NEXORA` repository. It uses the Next.js framework. This updates the older M1 implementation log, which stated that no Vercel project was linked at the time it was written.
+
+- Latest listed deployment: READY, built from `feat/dashboard-m1` at commit `3e45d95a1c3a4ec712e3dbbfc9d6694d953ff6bb`.
+- The project also has a READY deployment whose target is `production`, built from `feat/dashboard-m1` at commit `b791a07aa924e28eaf65aa4952c5fc54a61dfbb0`.
+- Project domains listed by Vercel include `nexora-dashboard-omega.vercel.app`, `nexora-dashboard-phoenix375-dev.vercel.app`, and a branch-specific preview alias.
+- Vercel reports SSO protection enabled for all deployments except custom domains. Password protection is disabled.
+
+The presence of a READY deployment does not establish that it has been accepted as the public production NEXORA application. The production-targeted deployment is pre-existing and was not changed during this audit. Do not promote, roll back, alias, or otherwise modify it without explicit approval. Confirm the canonical user-facing URL and the custom-domain/SSO policy before Phoenix OS links to it.
