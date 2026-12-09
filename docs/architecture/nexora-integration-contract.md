@@ -15,7 +15,9 @@ This contract is intentionally conservative. It records what the repositories de
 
 ### Phoenix OS
 
-- The `build/phoenix-os-foundation` branch contains architecture and governance documentation, but no application package manifest, application source tree, or runnable app shell.
+- The `build/phoenix-os-foundation` branch now contains a Next.js App Router application under `apps/web`, with a responsive overview, seven-domain navigation shell, an initial browser-local Focus List, Supabase email magic-link authentication, cookie-backed SSR session helpers, a PKCE callback route, sign-out, and middleware route protection.
+- The current Phoenix OS app is an early foundation preview. The module screens are not yet functional domain workspaces, the Focus List is not cloud-synchronised, and the Phoenix AI panel is a non-connected interface.
+- The preview's Supabase URL and publishable key are configured as encrypted Vercel preview variables for the feature branch. A real sign-in round trip and Supabase redirect allowlist configuration have not yet been verified.
 - Phoenix OS architecture assigns academic content, question banks, assessments, attempts, grading and academic learning workflows to NEXORA.
 - Phoenix OS owns the cross-module Overview and may consume authorised academic summaries.
 
@@ -29,7 +31,7 @@ This contract is intentionally conservative. It records what the repositories de
 - The README on the dashboard branch says the implementation is not yet verified or deployed. The implementation log says no production deployment has been made.
 - The inspected `supabase/migrations` tree on `main` contains security-hardening and foreign-key-index migrations. This repository evidence is not a substitute for inspecting the live project's schema, grants, policies, functions, storage and migration history.
 
-These findings are a snapshot of the inspected branches and files, not a claim that no additional work exists elsewhere.
+These findings are a snapshot of the inspected branches and files, not a claim that no additional work exists elsewhere. The Phoenix OS findings were refreshed on 2026-12-09 after the initial application and authentication foundation was added.
 
 ## 3. Ownership and source of truth
 
