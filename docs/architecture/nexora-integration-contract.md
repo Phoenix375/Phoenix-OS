@@ -137,6 +137,21 @@ This is an illustrative contract only. It must be refined against NEXORA's actua
 - NEXORA remains fully usable independently of Phoenix OS.
 - No production schema, deployment, or identity changes occur without the relevant project owner's explicit approval.
 
+
+## 11. Live NEXORA Supabase audit snapshot (2026-12-09)
+
+The NEXORA Supabase project `aqdaucnsyznmtlijswem` was reachable and reported `ACTIVE_HEALTHY` (PostgreSQL 17.12). Read-only inspection completed successfully.
+
+- The live `public` schema contains the 16 expected NEXORA tables. All 16 report RLS enabled; the table listing reported zero rows for each at audit time.
+- Four migrations are recorded as applied: `20261205193409_nexora_core_foundation`, `20261205193418_nexora_music_and_preferences_rls_fix`, `20261205211453_nexora_security_hardening`, and `20261205211516_nexora_security_fk_indexes`.
+- The security advisor returned no lints in this audit.
+- The inspected `public` table grants showed `authenticated` privileges, with profile DELETE withheld; no `anon` grants were returned for those public tables.
+- The inspected policies scope academic/user-owned records to `auth.uid()` and include matching `WITH CHECK` ownership predicates for writes. Profile policies bind the profile row to the authenticated subject. Music tracks use separate public-or-owner read rules and owner-only writes.
+- Two Storage buckets exist: `nexora-avatars` and `nexora-materials`; both were marked private. Object policies restrict operations to the authenticated user's UUID folder.
+- The hardening migration creates a non-exposed `private` schema helper for music visibility checks and revokes its direct execution from public client roles.
+
+This is a useful positive baseline, not a complete penetration test or proof of every edge case. No database writes were made. Still outstanding before integration: verify Data API exposed-schema configuration, inspect all relevant functions/triggers/views and storage bucket constraints, and run authenticated two-user tests against the live app/API. A clean advisor result does not replace those tests.
+
 ## 10. Current decision
 
 **Proceed now:** build the Phoenix OS Academics navigation/entry-point shell and shared UI foundations, clearly marking the integration as pending until the verified NEXORA URL is known.
