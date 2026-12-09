@@ -68,10 +68,19 @@ A module is not complete merely because its screen renders. It must have:
 - automated tests for important behavior and access boundaries;
 - documented configuration and operational ownership.
 
+## Current delivery status
+
+- The Next.js application shell and seven-domain navigation are implemented on `build/phoenix-os-foundation`.
+- Supabase email magic-link authentication, SSR cookie helpers, PKCE callback, sign-out and middleware route protection are implemented in code.
+- The latest inspected GitHub Actions lint, typecheck and production-build checks passed; the latest Vercel preview is READY.
+- Real authentication round-trip verification remains pending because the Supabase Auth redirect allowlist has not been confirmed.
+- Phoenix Growth OS database introspection previously timed out. No schema or user data has been changed.
+
 ## Immediate next tasks
 
-1. Inspect the full Phoenix OS repository tree and technical overview.
-2. Inspect Phoenix Growth OS database metadata and security configuration without changing data.
-3. Inspect NEXORA's deployed routes and integration boundary.
-4. Select the application framework based on the actual repository and deployment constraints.
-5. Implement the first reviewed application-shell slice on this branch.
+1. Complete the Supabase Auth redirect allowlist setup and test sign-in/sign-out end to end.
+2. Retry read-only Phoenix Supabase inspection: tables, migrations, grants, RLS, functions, triggers, views and storage.
+3. Add a committed npm lockfile and switch CI to deterministic `npm ci`.
+4. Add automated tests for authentication, protected routes, module navigation and critical access boundaries.
+5. Design the owner-controlled Memory Vault against verified schema and authorization evidence.
+6. Implement the first persistent module slice with export, deletion and audit requirements defined.
