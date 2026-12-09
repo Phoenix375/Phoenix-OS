@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import FocusList from "./focus-list";
 
 const modules = [
   { id: "overview", label: "Overview", icon: "◫", description: "Your whole life, in view." },
@@ -90,6 +91,8 @@ export default function Home() {
                 </div>
                 <div className="hero-index">01 — 07</div>
               </div>
+
+              <FocusList />
 
               <div className="section-heading"><div><p className="eyebrow">YOUR SYSTEM</p><h2>Seven parts. One direction.</h2></div><span>MODULES</span></div>
               <div className="module-grid">
