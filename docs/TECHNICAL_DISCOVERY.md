@@ -1,6 +1,6 @@
 # Phoenix OS — Technical Discovery Snapshot
 
-**Date:** 2026-12-09  
+**Date:** 2026-12-09 (updated after initial application foundation)  
 **Scope:** Read-only repository, supplied report, prototype archive and connected Supabase project discovery.  
 **Status:** Initial baseline; not a production-readiness or security certification.
 
@@ -12,11 +12,11 @@ Reviewed branches:
 - `main`
 - `build/phoenix-os-foundation`
 
-The repository currently contains README, contribution guidance, environment example, GitHub templates and project documentation (architecture, decisions, governance, roadmap and security). The foundation branch additionally contains `docs/BUILD_PLAN.md`.
+The repository now contains a runnable Next.js App Router application in `apps/web`, an npm workspace root, Supabase SSR client helpers, email magic-link sign-in, a PKCE callback, sign-out, middleware route protection, a responsive overview shell, seven-domain navigation and a browser-local Focus List. The feature branch also contains architecture, governance, security and build documentation.
 
-No application package manifest, application source directory, Supabase migration directory, or automated application test suite was present in the inspected repository tree. Therefore there is not yet a runnable Phoenix OS application in this repository to build or deploy.
+The current application is an early preview foundation. Domain screens are placeholders, the Focus List is device-local rather than account-synchronised, and Phoenix AI is a non-connected interface. Authentication code is present, but a real email sign-in round trip and redirect allowlist configuration have not yet been verified.
 
-The current `.env.example` contains Vite-style Supabase URL and public-key placeholders. This alone does not establish that Vite, a frontend framework, or a working Supabase client is configured. Confirm the framework from the recovered source and deployment requirements before scaffolding.
+The root and web workspace package manifests are present. The CI workflow currently installs with `npm install`; a committed lockfile and deterministic `npm ci` workflow remain repository hygiene work.
 
 ## 2. Supplied technical overview and prototype
 
@@ -52,23 +52,23 @@ NEXORA remains a separate project and owns academic workflows, question banks, a
 | Area | Evidence-based status |
 |---|---|
 | Product direction | Documented |
-| GitHub foundation | Exists |
-| Runnable Phoenix OS application in this repository | Not present in inspected tree |
-| Legacy prototype | Supplied archive inspected; localStorage-only reference |
-| Phoenix Supabase project | Project metadata accessible; DB introspection timed out |
-| Phoenix Edge Functions | None returned by listing |
+| GitHub application foundation | Implemented on `build/phoenix-os-foundation` |
+| CI lint/typecheck/build | Passing on latest inspected commit |
+| Vercel preview | READY for latest inspected commit |
+| Supabase Auth code | Implemented; end-to-end email flow not yet verified |
+| Phoenix Supabase database | Project metadata accessible; DB introspection timed out |
+| Phoenix Edge Functions | None returned by earlier listing |
 | NEXORA integration | Boundary documented; live integration not verified |
-| Manus UI prototype | Delegated; pending asynchronous completion |
-| Production deployment | Not verified; no production changes made |
+| Production release | Not approved or verified |
 
 ## 6. Next gates
 
-1. Recover and inspect the authoritative/latest Phoenix frontend source and preserve the legacy prototype.
-2. Complete Phoenix Supabase schema, migrations, grants, RLS, functions and storage discovery.
-3. Inspect NEXORA's actual application, authentication and deployment before defining the integration contract.
-4. Confirm the application framework, package manager, local development process and preview target.
-5. Establish the application shell and automated quality checks on a feature branch.
-6. Integrate one real module at a time with persistence, authorization and tests.
+1. Verify Supabase Auth redirect configuration and complete an end-to-end magic-link sign-in/sign-out test.
+2. Retry Phoenix Supabase schema, migrations, grants, RLS, functions and storage discovery before any schema change.
+3. Add a committed npm lockfile and deterministic CI installation.
+4. Add automated component, integration and end-to-end tests, including unauthenticated and cross-user authorization cases.
+5. Design and implement the owner-controlled Memory Vault only after the live database security review.
+6. Build one real module at a time with persistence, authorization and tests.
 
 ## Safety boundary
 
