@@ -41,7 +41,7 @@ export default function Home() {
         <button type="button" className="side-ai" onClick={() => setAssistantOpen(true)}>
           <span className="side-ai-orb">✳</span><span><strong>Talk to Phoenix</strong><small>Your personal intelligence</small></span><span className="side-ai-arrow">↗</span>
         </button>
-        <div className="sidebar-profile"><div className="profile-avatar">P</div><div><strong>Your workspace</strong><small>Personal space</small></div><span className="profile-more">•••</span></div>
+        <div className="sidebar-profile"><div className="profile-avatar">P</div><div><strong>Your workspace</strong><small>Personal space</small></div><form action="/auth/signout" method="post"><button className="profile-signout" type="submit">Sign out ↗</button></form></div>
         <div className="sidebar-foot">PRIVATE BY DESIGN <span>·</span> PHOENIX OS</div>
       </aside>
 
