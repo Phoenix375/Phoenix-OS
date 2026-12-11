@@ -102,12 +102,12 @@ The J.A.R.V.I.S.-style reference informs the Command interaction model and sense
 
 File: https://www.figma.com/design/chI8BVePaQXQ01FZYgsMvK
 
-Current editable desktop concepts:
+Current editable Figma pages:
 - `01 — Phoenix Life`: personalised Overview with daily Spark, priorities, progress and Command entry.
-- `02 — Phoenix Command`: central intelligence core, verified service telemetry, activity/context panels and voice/text composer.
-- `03 — Visual Language`: reserved for design tokens, typography, motion and component rules.
+- `02 — Phoenix Command`: central intelligence core, telemetry, activity/context panels and equal voice/text composer.
+- `03 — Visual Language`: colour foundations, typography hierarchy, card/button principles and system-state language.
 
-These are first-pass structural explorations, not approved final designs. Responsive screens, richer visual treatments, component system, motion states, accessibility and data-connected variants remain to be designed and reviewed.
+The pages are first-pass design explorations, not approved final designs. The next design pass must improve distinctiveness, responsive layouts, motion, accessibility, reusable components and data-connected states before implementation approval.
 
 ## Implementation sequence and gates
 
