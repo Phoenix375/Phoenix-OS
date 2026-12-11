@@ -20,6 +20,10 @@ export default function Home() {
   const [assistantOpen, setAssistantOpen] = useState(false);
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
   const current = modules.find((item) => item.id === active) ?? modules[0];
+  const today = new Date();
+  const weekday = new Intl.DateTimeFormat("en", { weekday: "long" }).format(today).toUpperCase();
+  const day = new Intl.DateTimeFormat("en", { day: "2-digit" }).format(today);
+  const month = new Intl.DateTimeFormat("en", { month: "2-digit" }).format(today);
 
   return (
     <main className="phoenix-shell">
@@ -54,7 +58,7 @@ export default function Home() {
         <div className="page-content">
           {active === "overview" ? (
             <>
-              <div className="welcome-line"><div><div className="overline">WEDNESDAY · YOUR PERSONAL SPACE</div><h1>Your life, <em>in sync.</em></h1><p className="welcome-sub">A clearer picture of where you are, what matters, and what comes next.</p></div><div className="date-stamp"><span>PHOENIX OS</span><strong>01 <i>/</i> 07</strong><small>CONNECTED DOMAINS</small></div></div>
+              <div className="welcome-line"><div><div className="overline">{weekday} · YOUR PERSONAL SPACE</div><h1>Your life, <em>in sync.</em></h1><p className="welcome-sub">A clearer picture of where you are, what matters, and what comes next.</p></div><div className="date-stamp"><span>PHOENIX OS</span><strong>{day} <i>/</i> {month}</strong><small>YOUR LOCAL DATE</small></div></div>
 
               <section className="twin-hero">
                 <div className="twin-copy"><div className="live-label"><span className="pulse-dot" /> THE PERSONAL INTELLIGENCE LAYER</div><h2>Meet the intelligence<br/>that grows <em>with you.</em></h2><p>Phoenix is being built to understand your world, connect the details across your life, and help you move with intention.</p><button className="primary-action" onClick={() => setAssistantOpen(true)}>Enter your AI space <span>↗</span></button><div className="hero-footnote"><span>01</span> PERSONAL DIGITAL TWIN <b>·</b> OWNER-CONTROLLED</div></div>
