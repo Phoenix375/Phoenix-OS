@@ -31,6 +31,29 @@ This inventory is a source-derived legacy baseline, not a claim that these featu
 
 
 
+
+## Phoenix Command workspace — desktop and mobile
+
+The dedicated Phoenix Command environment is the expanded workspace for deeper conversations and multi-step thinking. It must preserve the same conversation thread and context as the Overview AI hub.
+
+Desktop composition:
+- Persistent left navigation across all seven modules, with Phoenix Command visibly active and profile controls anchored at the bottom.
+- Conversation header with thread identity, privacy state and context/mode indicators.
+- A central conversation stream supporting user messages, Phoenix synthesis, structured answer blocks and suggested follow-ups.
+- A text-and-voice composer with explicit send and voice controls; voice remains optional and user-initiated.
+- A contextual inspector showing connected domains and their actual permission/scope state, relevant source provenance, request activity and privacy controls.
+- Distinguish verified source material, model synthesis, unavailable data and actions requiring user approval.
+
+Mobile composition:
+- Single-column conversation layout with compact brand/header and a context-access affordance instead of a permanently visible desktop inspector.
+- Thread metadata, readable message hierarchy, concise synthesis cards and a fixed text/voice composer.
+- Bottom navigation for the primary mobile destinations; full module navigation remains reachable.
+- Maintain the same conversation and context when moving between desktop and mobile.
+
+Typography direction: use a distinctive display face (Manrope) for major headings and section hierarchy, paired with Inter for body copy, labels and dense metadata. Preserve generous line-height, restrained all-caps eyebrow labels, clear numeric/ordinal hierarchy and readable contrast. This is the current visual pairing, subject to later design-token formalisation.
+
+The Figma frames Phoenix Command — Conversation Workspace and Phoenix Command — Mobile Conversation are editable design references. Their conversation, source names, timestamps, connected-domain states and activity entries are illustrative only. Production must replace these with live, owner-authorised data and actual service events; never present mock source records or mock processing activity as real.
+
 ## Phoenix Intelligence Core — shared interaction states
 
 The Overview AI hub and full Phoenix Command are two surfaces over one conversation and one interaction-state model. The central core communicates four primary states:
