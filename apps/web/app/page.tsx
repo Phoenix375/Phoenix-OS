@@ -119,7 +119,7 @@ export default function Home() {
         <div className="side-label">YOUR LIFE</div>
         <nav className="side-nav" aria-label="Main navigation">
           {modules.map((item) => (
-            <button key={item.id} type="button" className={active === item.id ? "side-link selected" : "side-link"} data-domain={item.id} aria-current={active === item.id ? "page" : undefined} onClick={() => { setActive(item.id); setMobileNavOpen(false); }}>
+            <button key={item.id} type="button" className={active === item.id ? "side-link selected" : "side-link"} data-domain={item.id} aria-current={active === item.id ? "page" : undefined} title={item.label} onClick={() => { setActive(item.id); setMobileNavOpen(false); }}>
               <span className="side-icon" aria-hidden="true">{item.icon}</span><span>{item.label}</span>
             </button>
           ))}
