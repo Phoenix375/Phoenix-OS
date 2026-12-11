@@ -29,6 +29,21 @@ The HTML inspection identified these legacy sections and capabilities:
 This inventory is a source-derived legacy baseline, not a claim that these features are currently implemented in the Next.js application. Their current usefulness and data migration requirements must be validated before porting.
 
 
+
+## Overview composition — interactive intelligence command centre
+
+The user's wireframe is the baseline for spatial organisation, not a rigid template. The refined desktop direction uses:
+- A persistent, compact left module rail for Overview, Academics, Finance, Career, Personal, Life and Analytics, with profile/settings at the lower edge.
+- A global top control deck for workspace identity, search, date/time, notifications and appearance controls.
+- A prominent central Phoenix Intelligence Hub with an orbital core, contextual awareness, suggested questions and an inline composer.
+- **Both voice and text** are first-class interaction modes in the Overview hub. The same conversation can expand into the full Phoenix Command environment; the hub must not become a separate AI or conversation system.
+- A right situational-awareness column for today's goals, upcoming/attention items and a compact life pulse.
+- A lower cross-domain intelligence layer for patterns, milestones, recent changes and exceptions that cannot be understood from a single module alone.
+
+The Overview is deliberately more information-dense and layered than a generic dashboard. Its complexity should come from connected context, meaningful relationships, hierarchy, timelines and progressive disclosure — never from decorative clutter or duplicated module workflows. Briefings summarise; modules remain the place to create, edit and manage their underlying records. Do not turn Overview into a grid of module shortcuts.
+
+The Figma concept Phoenix Life — Overview v2 / Intelligence Command Centre is the current design checkpoint. Its sample data and statuses are illustrative only; live values and AI states must be sourced from verified, owner-scoped records and real service checks.
+
 ## Overview design rule — intelligence, not shortcuts
 
 The Overview is a situational-awareness and briefing surface, not a duplicate module launcher. Do not fill it with redundant links, action buttons, module-specific forms, or generic KPI tiles. Main navigation remains the route into each module for detailed management.
