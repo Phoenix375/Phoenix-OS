@@ -30,6 +30,25 @@ This inventory is a source-derived legacy baseline, not a claim that these featu
 
 
 
+
+## Phoenix Intelligence Core — shared interaction states
+
+The Overview AI hub and full Phoenix Command are two surfaces over one conversation and one interaction-state model. The central core communicates four primary states:
+
+1. **Idle / available:** calm, present, no fabricated activity. The user can start with text or voice.
+2. **Listening:** voice capture is visibly active, with an unmistakable recording indicator and clear pause/stop control.
+3. **Thinking / processing:** show processing only while a real request or authorised tool operation is underway. Context access should be limited to relevant, permitted domains.
+4. **Responding / ready:** response content is available; follow-up continues in the same thread and can expand into Phoenix Command without losing context.
+
+Interaction requirements:
+- Voice and text are equally supported entry modes and feed the same conversation.
+- The user can start, pause and stop voice capture; never imply recording when it is not active.
+- Loading, tool activity, success, failure and completion states must reflect actual service events. No decorative animation may claim the system is thinking or connected when it is not.
+- The interface must make the scope of connected context legible and must not imply access or permissions that have not been granted.
+- Expanding the Overview hub into Phoenix Command preserves the same thread, context and history.
+
+The Figma frame Phoenix Intelligence Core — Interaction States records the four visual states and their behavioural contract. It is a design specification; voice capture, AI processing and tool activity still require real implementation and service integration.
+
 ## Overview composition — interactive intelligence command centre
 
 The user's wireframe is the baseline for spatial organisation, not a rigid template. The refined desktop direction uses:
