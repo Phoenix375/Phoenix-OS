@@ -23,7 +23,17 @@ export default function LoginPage() {
     applyCurrent();
     const media = window.matchMedia("(prefers-color-scheme: dark)");
     media.addEventListener?.("change", applyCurrent);
-    return () => media.removeEventListener?.("change", applyCurrent);
+    const handleStorage = (event: StorageEvent) => {
+      if (event.key !== "phoenix-theme") return;
+      const next: ThemePreference = event.newValue === "light" || event.newValue === "dark" || event.newValue === "system" ? event.newValue : "system";
+      setThemePreference(next);
+      applyCurrent();
+    };
+    window.addEventListener("storage", handleStorage);
+    return () => {
+      media.removeEventListener?.("change", applyCurrent);
+      window.removeEventListener("storage", handleStorage);
+    };
   }, []);
 
   function cycleTheme() {
