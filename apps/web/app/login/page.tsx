@@ -59,12 +59,19 @@ export default function LoginPage() {
       if (next?.startsWith("/") && !next.startsWith("//")) redirectTo.searchParams.set("next", next);
       const { error } = await supabase.auth.signInWithOtp({
         email: email.trim(),
-        options: { emailRedirectTo: redirectTo.toString(), shouldCreateUser: true },
+        options: { emailRedirectTo: redirectTo.toString(), shouldCreateUser: false },
       });
       if (error) throw error;
       setMessage("Check your email for a secure sign-in link. You can close this page after opening it.");
     } catch (error) {
-      setMessage(error instanceof Error ? error.message : "Unable to send a sign-in link. Please try again.");
+      const detail = error instanceof Error ? error.message : "";
+      if (/rate limit exceeded|over_email_send_rate_limit/i.test(detail)) {
+        setMessage("Phoenix’s email service has reached its hourly sending limit. Your account is already registered and confirmed. Please don’t keep requesting links — email delivery needs to be configured before sign-in can work reliably.");
+      } else if (/user not found|no user/i.test(detail)) {
+        setMessage("This email does not have a Phoenix account yet. Ask the workspace owner to create your account.");
+      } else {
+        setMessage(detail || "Unable to send a sign-in link. Please try again later.");
+      }
     } finally {
       setBusy(false);
     }
