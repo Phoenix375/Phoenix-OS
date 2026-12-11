@@ -11,18 +11,19 @@ export default function LoginPage() {
 
   useEffect(() => {
     const stored = window.localStorage.getItem("phoenix-theme");
-    const preference: ThemePreference = stored === "light" || stored === "dark" || stored === "system" ? stored : "system";
-    setThemePreference(preference);
-    const apply = () => {
+    const initial: ThemePreference = stored === "light" || stored === "dark" || stored === "system" ? stored : "system";
+    setThemePreference(initial);
+    const applyCurrent = () => {
+      const current = window.localStorage.getItem("phoenix-theme") ?? "system";
       const dark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-      document.documentElement.dataset.theme = preference === "system" ? (dark ? "dark" : "light") : preference;
-      document.documentElement.dataset.themePreference = preference;
+      const resolved = current === "system" ? (dark ? "dark" : "light") : current;
+      document.documentElement.dataset.theme = resolved;
+      document.documentElement.dataset.themePreference = current;
     };
-    apply();
+    applyCurrent();
     const media = window.matchMedia("(prefers-color-scheme: dark)");
-    const onChange = () => { if ((window.localStorage.getItem("phoenix-theme") ?? "system") === "system") apply(); };
-    media.addEventListener?.("change", onChange);
-    return () => media.removeEventListener?.("change", onChange);
+    media.addEventListener?.("change", applyCurrent);
+    return () => media.removeEventListener?.("change", applyCurrent);
   }, []);
 
   function cycleTheme() {
