@@ -1,10 +1,38 @@
 "use client";
 
-import { FormEvent, useState } from "react";
+import { FormEvent, useEffect, useState } from "react";
 import { createClient } from "../../lib/supabase/client";
 import "./login.css";
 
+type ThemePreference = "system" | "light" | "dark";
+
 export default function LoginPage() {
+  const [themePreference, setThemePreference] = useState<ThemePreference>("system");
+
+  useEffect(() => {
+    const stored = window.localStorage.getItem("phoenix-theme");
+    const preference: ThemePreference = stored === "light" || stored === "dark" || stored === "system" ? stored : "system";
+    setThemePreference(preference);
+    const apply = () => {
+      const dark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+      document.documentElement.dataset.theme = preference === "system" ? (dark ? "dark" : "light") : preference;
+      document.documentElement.dataset.themePreference = preference;
+    };
+    apply();
+    const media = window.matchMedia("(prefers-color-scheme: dark)");
+    const onChange = () => { if ((window.localStorage.getItem("phoenix-theme") ?? "system") === "system") apply(); };
+    media.addEventListener?.("change", onChange);
+    return () => media.removeEventListener?.("change", onChange);
+  }, []);
+
+  function cycleTheme() {
+    const next: ThemePreference = themePreference === "system" ? "light" : themePreference === "light" ? "dark" : "system";
+    window.localStorage.setItem("phoenix-theme", next);
+    setThemePreference(next);
+    const dark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+    document.documentElement.dataset.theme = next === "system" ? (dark ? "dark" : "light") : next;
+    document.documentElement.dataset.themePreference = next;
+  }
   const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
   const [busy, setBusy] = useState(false);
@@ -33,6 +61,7 @@ export default function LoginPage() {
 
   return (
     <main className="login-shell">
+      <button type="button" className="login-theme-toggle" onClick={cycleTheme} aria-label={`Appearance is ${themePreference}. Switch appearance.`}><span aria-hidden="true">{themePreference === "dark" ? "☾" : themePreference === "light" ? "☀" : "◐"}</span> {themePreference === "system" ? "System" : themePreference === "light" ? "Light" : "Dark"}</button>
       <section className="login-card">
         <div className="login-mark">✳</div>
         <p className="login-eyebrow">YOUR PERSONAL OPERATING SYSTEM</p>
