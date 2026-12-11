@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import FocusList from "./focus-list";
 
 const modules = [
@@ -13,12 +13,12 @@ const modules = [
   { id: "analytics", label: "Insights", icon: "⌁", detail: "Patterns and progress", status: "COMING INTO FOCUS" },
 ] as const;
 
-type ModuleId = (typeof modules)[number]["id"];
+type ModuleId = (typeof modules)[number]["id"];\ntype ThemePreference = "system" | "light" | "dark";\n\nfunction applyTheme(preference: ThemePreference) {\n  const systemDark = window.matchMedia?.("(prefers-color-scheme: dark)").matches ?? false;\n  document.documentElement.dataset.theme = preference === "system" ? (systemDark ? "dark" : "light") : preference;\n  document.documentElement.dataset.themePreference = preference;\n}
 
 export default function Home() {
   const [active, setActive] = useState<ModuleId>("overview");
   const [assistantOpen, setAssistantOpen] = useState(false);
-  const [mobileNavOpen, setMobileNavOpen] = useState(false);
+  const [mobileNavOpen, setMobileNavOpen] = useState(false);\n  const [themePreference, setThemePreference] = useState<ThemePreference>("system");\n\n  useEffect(() => {\n    const stored = window.localStorage.getItem("phoenix-theme");\n    const preference: ThemePreference = stored === "light" || stored === "dark" || stored === "system" ? stored : "system";\n    if (preference !== themePreference) setThemePreference(preference);\n    applyTheme(preference);\n    const media = window.matchMedia("(prefers-color-scheme: dark)");\n    const handleSystemChange = () => {\n      if ((window.localStorage.getItem("phoenix-theme") ?? "system") === "system") applyTheme("system");\n    };\n    media.addEventListener?.("change", handleSystemChange);\n    return () => media.removeEventListener?.("change", handleSystemChange);\n  }, [themePreference]);\n\n  function cycleTheme() {\n    const next: ThemePreference = themePreference === "system" ? "light" : themePreference === "light" ? "dark" : "system";\n    window.localStorage.setItem("phoenix-theme", next);\n    setThemePreference(next);\n    applyTheme(next);\n  }
   const current = modules.find((item) => item.id === active) ?? modules[0];
   const today = new Date();
   const weekday = new Intl.DateTimeFormat("en", { weekday: "long" }).format(today).toUpperCase();
@@ -35,7 +35,7 @@ export default function Home() {
         <div className="side-label">YOUR SPACE</div>
         <nav className="side-nav" aria-label="Main navigation">
           {modules.map((item) => (
-            <button key={item.id} type="button" className={active === item.id ? "side-link selected" : "side-link"} onClick={() => { setActive(item.id); setMobileNavOpen(false); }}>
+            <button key={item.id} type="button" className={active === item.id ? "side-link selected" : "side-link"} data-domain={item.id} onClick={() => { setActive(item.id); setMobileNavOpen(false); }}>
               <span className="side-icon">{item.icon}</span><span>{item.label}</span>
               {item.id === "academics" && <span className="side-badge">NEXORA</span>}
             </button>
@@ -52,7 +52,7 @@ export default function Home() {
       <section className="main-shell">
         <header className="topbar">
           <div className="topbar-left"><button className="mobile-menu" onClick={() => setMobileNavOpen(!mobileNavOpen)} aria-label="Toggle navigation">☰</button><span className="top-context">YOUR SPACE <i>/</i> {current.label.toUpperCase()}</span></div>
-          <div className="topbar-right"><span className="system-status"><i /> SYSTEM FOUNDATION</span><button className="top-ai" onClick={() => setAssistantOpen(true)}><span>✳</span> Open Phoenix AI <kbd>⌘ K</kbd></button></div>
+          <div className="topbar-right"><span className="system-status"><i /> SYSTEM FOUNDATION</span><button type="button" className="theme-toggle" onClick={cycleTheme} aria-label={`Appearance is ${themePreference}. Switch appearance.`} title="Cycle appearance: System, Light, Dark"><span aria-hidden="true">{themePreference === "dark" ? "☾" : themePreference === "light" ? "☀" : "◐"}</span><span className="theme-toggle-label">{themePreference === "system" ? "System" : themePreference === "light" ? "Light" : "Dark"}</span><span className="theme-toggle-caret" aria-hidden="true">⌄</span></button><button className="top-ai" onClick={() => setAssistantOpen(true)}><span>✳</span> Open Phoenix AI <kbd>⌘ K</kbd></button></div>
         </header>
 
         <div className="page-content">
@@ -73,7 +73,7 @@ export default function Home() {
               <div className="section-top"><div><div className="overline">YOUR OPERATING SYSTEM</div><h2>Everything, connected.</h2></div><span>01 — 07 / DOMAINS</span></div>
               <div className="domain-grid">
                 {modules.slice(1).map((item, index) => (
-                  <button className="domain-card" key={item.id} onClick={() => setActive(item.id)}>
+                  <button className="domain-card" key={item.id} data-domain={item.id} onClick={() => setActive(item.id)}>
                     <div className="domain-top"><span className="domain-icon">{item.icon}</span><span className="domain-index">0{index + 2}</span></div>
                     <strong>{item.label}</strong><p>{item.detail}</p><div className="domain-bottom"><span>{item.status}</span><b>↗</b></div>
                   </button>
@@ -84,7 +84,7 @@ export default function Home() {
               <footer className="page-footer"><span>PHOENIX OS <b>·</b> YOUR LIFE, CONNECTED</span><span>FOCUS LIST CLOUD SYNC ENABLED <i>·</i> OTHER MODULES IN DEVELOPMENT</span></footer>
             </>
           ) : (
-            <section className="module-view"><div className="module-breadcrumb">YOUR SPACE / {current.label.toUpperCase()}</div><div className="module-view-icon">{current.icon}</div><div className="overline">{current.status}</div><h1>{current.label}<em>, in focus.</em></h1><p>{current.detail}. This domain is part of the Phoenix OS architecture. Its workflows and secure data connections are being built in stages.</p><div className="module-view-panel"><span className="panel-orb">✳</span><div><strong>This domain is being prepared.</strong><p>Its tools will connect to your Personal AI while keeping your information under your control.</p></div></div><button className="back-home" onClick={() => setActive("overview")}>← Back to your overview</button></section>
+            <section className="module-view" data-domain={active}><div className="module-breadcrumb">YOUR SPACE / {current.label.toUpperCase()}</div><div className="module-view-icon">{current.icon}</div><div className="overline">{current.status}</div><h1>{current.label}<em>, in focus.</em></h1><p>{current.detail}. This domain is part of the Phoenix OS architecture. Its workflows and secure data connections are being built in stages.</p><div className="module-view-panel"><span className="panel-orb">✳</span><div><strong>This domain is being prepared.</strong><p>Its tools will connect to your Personal AI while keeping your information under your control.</p></div></div><button className="back-home" onClick={() => setActive("overview")}>← Back to your overview</button></section>
           )}
         </div>
       </section>
