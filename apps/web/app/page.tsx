@@ -13,12 +13,40 @@ const modules = [
   { id: "analytics", label: "Insights", icon: "⌁", detail: "Patterns and progress", status: "COMING INTO FOCUS" },
 ] as const;
 
-type ModuleId = (typeof modules)[number]["id"];\ntype ThemePreference = "system" | "light" | "dark";\n\nfunction applyTheme(preference: ThemePreference) {\n  const systemDark = window.matchMedia?.("(prefers-color-scheme: dark)").matches ?? false;\n  document.documentElement.dataset.theme = preference === "system" ? (systemDark ? "dark" : "light") : preference;\n  document.documentElement.dataset.themePreference = preference;\n}
+type ModuleId = (typeof modules)[number]["id"];
+type ThemePreference = "system" | "light" | "dark";
+
+function applyTheme(preference: ThemePreference) {
+  const systemDark = window.matchMedia?.("(prefers-color-scheme: dark)").matches ?? false;
+  document.documentElement.dataset.theme = preference === "system" ? (systemDark ? "dark" : "light") : preference;
+  document.documentElement.dataset.themePreference = preference;
+}
 
 export default function Home() {
   const [active, setActive] = useState<ModuleId>("overview");
   const [assistantOpen, setAssistantOpen] = useState(false);
-  const [mobileNavOpen, setMobileNavOpen] = useState(false);\n  const [themePreference, setThemePreference] = useState<ThemePreference>("system");\n\n  useEffect(() => {\n    const stored = window.localStorage.getItem("phoenix-theme");\n    const preference: ThemePreference = stored === "light" || stored === "dark" || stored === "system" ? stored : "system";\n    if (preference !== themePreference) setThemePreference(preference);\n    applyTheme(preference);\n    const media = window.matchMedia("(prefers-color-scheme: dark)");\n    const handleSystemChange = () => {\n      if ((window.localStorage.getItem("phoenix-theme") ?? "system") === "system") applyTheme("system");\n    };\n    media.addEventListener?.("change", handleSystemChange);\n    return () => media.removeEventListener?.("change", handleSystemChange);\n  }, [themePreference]);\n\n  function cycleTheme() {\n    const next: ThemePreference = themePreference === "system" ? "light" : themePreference === "light" ? "dark" : "system";\n    window.localStorage.setItem("phoenix-theme", next);\n    setThemePreference(next);\n    applyTheme(next);\n  }
+  const [mobileNavOpen, setMobileNavOpen] = useState(false);
+  const [themePreference, setThemePreference] = useState<ThemePreference>("system");
+
+  useEffect(() => {
+    const stored = window.localStorage.getItem("phoenix-theme");
+    const preference: ThemePreference = stored === "light" || stored === "dark" || stored === "system" ? stored : "system";
+    if (preference !== themePreference) setThemePreference(preference);
+    applyTheme(preference);
+    const media = window.matchMedia("(prefers-color-scheme: dark)");
+    const handleSystemChange = () => {
+      if ((window.localStorage.getItem("phoenix-theme") ?? "system") === "system") applyTheme("system");
+    };
+    media.addEventListener?.("change", handleSystemChange);
+    return () => media.removeEventListener?.("change", handleSystemChange);
+  }, [themePreference]);
+
+  function cycleTheme() {
+    const next: ThemePreference = themePreference === "system" ? "light" : themePreference === "light" ? "dark" : "system";
+    window.localStorage.setItem("phoenix-theme", next);
+    setThemePreference(next);
+    applyTheme(next);
+  }
   const current = modules.find((item) => item.id === active) ?? modules[0];
   const today = new Date();
   const weekday = new Intl.DateTimeFormat("en", { weekday: "long" }).format(today).toUpperCase();
