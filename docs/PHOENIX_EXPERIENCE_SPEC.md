@@ -28,6 +28,23 @@ The HTML inspection identified these legacy sections and capabilities:
 
 This inventory is a source-derived legacy baseline, not a claim that these features are currently implemented in the Next.js application. Their current usefulness and data migration requirements must be validated before porting.
 
+
+## Overview design rule — intelligence, not shortcuts
+
+The Overview is a situational-awareness and briefing surface, not a duplicate module launcher. Do not fill it with redundant links, action buttons, module-specific forms, or generic KPI tiles. Main navigation remains the route into each module for detailed management.
+
+The Overview should surface only decision-useful information:
+- A personal greeting and daily Phoenix Message.
+- A concise briefing of what changed, what is approaching, and what needs attention.
+- Cross-domain signals and relationships when supported by real records.
+- Important exceptions, risks, milestones and upcoming commitments.
+- A small number of meaningful patterns or insights, with clear provenance and confidence.
+- A high-level pulse across life domains; omit empty/unavailable metrics rather than inventing them.
+
+Complexity should come from layered information architecture, visual depth, hierarchy, timeline/context relationships and progressive disclosure — not visual clutter or a dense wall of cards. A user should understand the bigger picture at a glance and enter the relevant module only when they want to manage the details.
+
+The current Phoenix Life desktop concept has been revised accordingly: generic module-management CTA and generic KPI tiles were removed; a Connected Life / Domain Signals briefing and Signals & Momentum timeline were added. This is a design concept only. Its sample statuses are placeholders and must be replaced by verified, owner-scoped module data before implementation.
+
 ## Experience model
 
 ### Phoenix Life — default landing environment
