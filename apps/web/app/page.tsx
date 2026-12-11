@@ -38,7 +38,17 @@ export default function Home() {
       if ((window.localStorage.getItem("phoenix-theme") ?? "system") === "system") applyTheme("system");
     };
     media.addEventListener?.("change", handleSystemChange);
-    return () => media.removeEventListener?.("change", handleSystemChange);
+    const handleStorage = (event: StorageEvent) => {
+      if (event.key !== "phoenix-theme") return;
+      const next: ThemePreference = event.newValue === "light" || event.newValue === "dark" || event.newValue === "system" ? event.newValue : "system";
+      setThemePreference(next);
+      applyTheme(next);
+    };
+    window.addEventListener("storage", handleStorage);
+    return () => {
+      media.removeEventListener?.("change", handleSystemChange);
+      window.removeEventListener("storage", handleStorage);
+    };
   }, [themePreference]);
 
   function cycleTheme() {
