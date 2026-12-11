@@ -35,6 +35,22 @@ This inventory is a source-derived legacy baseline, not a claim that these featu
 
 ## User-selectable appearance: Light and Dark themes
 
+### Theme distinctness, universality and color semantics
+
+The Light and Dark appearances are separate art directions built on one shared interaction and information architecture. They must not be implemented as a CSS inversion.
+
+- Light uses a warm, open, editorial surface system: ivory canvas, white surfaces, forest navigation, restrained teal primary actions and warm neutral borders.
+- Dark uses an immersive, low-glare command surface: near-black/blue-black canvas, layered graphite/navy panels, violet primary AI accent and cyan secondary highlights. Avoid pure-black slabs and avoid carrying the light theme's pale green hero treatment into Dark.
+- Both modes preserve identical content, navigation, permissions, actions, module availability, charts, empty/error/loading states and responsive behavior. Theme switching changes presentation only; it must never reset, hide, reorder or mutate user data or feature state.
+- Use semantic roles for canvas, surface, elevated/sunken surface, primary/secondary text, borders, focus, primary/secondary accents and status. Never assign meaning by raw hex values or by appearance alone.
+- Status colors have fixed meanings across every module and theme: success = green, warning = amber, danger = red, information = blue, neutral = slate. Each status has foreground and soft-background tokens. Do not reuse a module identity accent to communicate a status.
+- Module identity accents are fixed by domain and remain recognizable in both themes: Academics = blue, Finance = green, Career = amber, Personal = rose, Life = cyan, Analytics = violet, Phoenix Command = violet. Their brightness and soft surface tint adapt to the theme, but the identity mapping does not change.
+- Data visualisation colors use a dedicated categorical six-series palette, distinct from status colors. Keep series identity stable between Light and Dark; adapt luminance for contrast. Charts must also use labels, legends, shapes or patterns so meaning is never color-only.
+- Preserve accessible contrast for text, controls, focus rings, selected navigation, disabled states and chart labels. Use visible non-color state cues such as text, icons, borders and patterns.
+- Theme preference supports System, Light and Dark, persists locally and follows OS changes only when System is selected. It must be applied before hydration to avoid a flash. Theme controls are available in the global shell across modules and mobile layouts.
+- New modules and components must consume semantic tokens and provide parity for all states in both appearances. No module may ship with hard-coded theme-specific text or surface colors where a semantic token exists.
+
+
 Phoenix OS must support switching between Light and Dark appearance at any time. This is a product requirement, not merely a Figma presentation choice.
 
 - Provide an accessible theme control in the global shell/settings, reachable from every module. The control must clearly show the current theme and allow explicit Light, Dark and System choices.
