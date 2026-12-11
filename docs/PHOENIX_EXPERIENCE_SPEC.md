@@ -32,6 +32,18 @@ This inventory is a source-derived legacy baseline, not a claim that these featu
 
 
 
+
+## User-selectable appearance: Light and Dark themes
+
+Phoenix OS must support switching between Light and Dark appearance at any time. This is a product requirement, not merely a Figma presentation choice.
+
+- Provide an accessible theme control in the global shell/settings, reachable from every module. The control must clearly show the current theme and allow explicit Light, Dark and System choices.
+- Persist the user's explicit preference across sessions and devices where the authenticated profile/settings store is available; use a safe local preference before sign-in and avoid a flash of the wrong theme on load.
+- System follows the operating-system preference and updates when that preference changes. Explicit Light/Dark selections override System.
+- Apply semantic design tokens consistently across Overview, every module, Phoenix Command, overlays, charts, forms, navigation, dialogs, empty states and focus/hover/disabled states.
+- Preserve contrast, readable typography, status meaning and component hierarchy in both themes. Do not implement Dark mode as a simple global inversion.
+- The Figma design system currently uses separate `Phoenix / Color — Light` and `Phoenix / Color — Dark` semantic collections because the current Figma file plan supports only one variable mode per collection. Both collections alias the shared primitive palette. The running application must still provide a single coherent theme switch independent of this Figma authoring limitation.
+
 ## Phoenix Command workspace — desktop and mobile
 
 The dedicated Phoenix Command environment is the expanded workspace for deeper conversations and multi-step thinking. It must preserve the same conversation thread and context as the Overview AI hub.
