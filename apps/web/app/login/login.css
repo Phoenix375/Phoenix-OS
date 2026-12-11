@@ -19,3 +19,9 @@
 [data-theme="light"] .login-theme-toggle{background:#ffffff;border-color:#dce7e1;color:#40545c}
 [data-theme="dark"] .login-theme-toggle{background:#101522;border-color:#344057;color:#e8edf7}
 @media(max-width:500px){.login-theme-toggle{top:14px;right:14px}}
+
+.login-auth-links{display:flex;justify-content:space-between;gap:12px;margin-top:14px;flex-wrap:wrap}
+.login-auth-links button{padding:4px 0;border:0;background:transparent;color:#77d9dc;font-size:9px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.login-auth-links button:disabled{opacity:.45;cursor:not-allowed}
+[data-theme="light"] .login-auth-links button{color:#167c78}
+.login-card h1{line-height:1.15}
