@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import FocusList from "./focus-list";
 import { loadFocusTasks, type FocusTaskRecord } from "./actions/focus";
 
@@ -105,7 +105,7 @@ export default function Home() {
   const greeting = hour < 12 ? "Good morning" : hour < 17 ? "Good afternoon" : "Good evening";
   const dateLabel = new Intl.DateTimeFormat("en", { weekday: "long", day: "numeric", month: "long", year: "numeric" }).format(today);
   const current = modules.find((item) => item.id === active) ?? modules[0];
-  const spark = useMemo(() => sparks[(dayIndex(today) + sparkOffset) % sparks.length], [today.toDateString(), sparkOffset]);
+  const spark = sparks[(dayIndex(today) + sparkOffset) % sparks.length];
   const openTasks = focusTasks.filter((task) => !task.done);
   const completedTasks = focusTasks.filter((task) => task.done).length;
 
@@ -144,13 +144,13 @@ export default function Home() {
               <div className="life-heading"><div><div className="overline">{dateLabel.toUpperCase()} <span> / </span> YOUR PERSONAL INTELLIGENCE ENVIRONMENT</div><h1>{greeting}, <em>Phoenix.</em></h1><p>A living briefing of what is changing, what matters, and where your attention belongs.</p></div><div className="life-heading-mark"><span>YOUR LIFE</span><strong>01<span>/</span>07</strong><small>CONNECTED DOMAINS</small></div></div>
 
               <section className="daily-spark" aria-label="Daily Phoenix message">
-                <div className="spark-emblem">✧</div><div className="spark-copy"><div className="spark-label"><span>THE PHOENIX SPARK</span><i>/</i><span>TODAY'S PERSPECTIVE</span></div><h2>{spark.message}</h2><p>{spark.note}</p><span className="spark-category">{spark.type}</span></div><button type="button" className="spark-refresh" onClick={() => setSparkOffset((value) => value + 1)} aria-label="Show another Phoenix message" title="Another perspective">↻</button>
+                <div className="spark-emblem">✧</div><div className="spark-copy"><div className="spark-label"><span>THE PHOENIX SPARK</span><i>/</i><span>TODAY&apos;S PERSPECTIVE</span></div><h2>{spark.message}</h2><p>{spark.note}</p><span className="spark-category">{spark.type}</span></div><button type="button" className="spark-refresh" onClick={() => setSparkOffset((value) => value + 1)} aria-label="Show another Phoenix message" title="Another perspective">↻</button>
               </section>
 
               <div className="life-grid">
                 <div className="life-main-column">
                   <section className="intelligence-hub">
-                    <div className="hub-heading"><div><div className="overline">PHOENIX INTELLIGENCE <span>/</span> LIVE INTERACTION</div><h2>Think with Phoenix.</h2><p>Ask, reflect, plan or make sense of what's happening across your connected life.</p></div><span className="hub-state"><i /> FOUNDATION MODE</span></div>
+                    <div className="hub-heading"><div><div className="overline">PHOENIX INTELLIGENCE <span>/</span> LIVE INTERACTION</div><h2>Think with Phoenix.</h2><p>Ask, reflect, plan or make sense of what&apos;s happening across your connected life.</p></div><span className="hub-state"><i /> FOUNDATION MODE</span></div>
                     <div className="hub-stage">
                       <div className="hub-orbit orbit-one" /><div className="hub-orbit orbit-two" /><div className="hub-orbit orbit-three" /><div className="hub-node node-top" /><div className="hub-node node-right" /><div className="hub-node node-left" /><div className="hub-core"><span>✳</span><b>PHOENIX</b></div>
                       <div className="hub-context"><span>CONTEXT AWARENESS</span><strong>Your connected life</strong><p>Context access will expand as you connect and authorise each domain.</p><div className="context-chips"><i>Life</i><i>Focus</i><i>Identity</i></div></div>
@@ -161,13 +161,13 @@ export default function Home() {
 
                   <section className="signals-section">
                     <div className="signals-heading"><div><div className="overline">PHOENIX INTELLIGENCE <span>/</span> CROSS-DOMAIN SIGNALS</div><h2>Patterns, momentum &amp; emerging themes</h2><p>Connections that individual modules cannot show on their own.</p></div><span>GROUNDED IN VERIFIED DATA</span></div>
-                    <div className="signals-empty"><div className="signals-empty-mark">⌁</div><div><strong>Your wider picture is taking shape.</strong><p>Cross-domain patterns will appear when more of your Phoenix modules contain verified information. We won't invent progress, trends or insights to fill the space.</p></div><span>AWAITING CONNECTED DOMAINS</span></div>
+                    <div className="signals-empty"><div className="signals-empty-mark">⌁</div><div><strong>Your wider picture is taking shape.</strong><p>Cross-domain patterns will appear when more of your Phoenix modules contain verified information. We won&apos;t invent progress, trends or insights to fill the space.</p></div><span>AWAITING CONNECTED DOMAINS</span></div>
                   </section>
                 </div>
 
                 <aside className="situational-column">
                   <div className="situational-heading"><div className="overline">SITUATIONAL AWARENESS</div><h2>What matters now</h2></div>
-                  <section className="situational-card goals-card"><div className="situational-card-kicker">01 <span>/</span> TODAY'S GOALS</div><h3>Your direction for today</h3>{focusState === "loading" ? <p className="situational-muted">Checking your saved focus list…</p> : focusState === "unavailable" ? <p className="situational-muted">Your focus list is temporarily unavailable. Open Life to check its connection.</p> : openTasks.length ? <><p className="goals-summary">{openTasks.length} open {openTasks.length === 1 ? "priority" : "priorities"} <span>·</span> {completedTasks} completed</p><ul className="brief-task-list">{openTasks.slice(0,3).map((task) => <li key={task.id}><i />{task.title}</li>)}</ul></> : <p className="situational-muted">Your focus list is clear. Add a priority in Life when something deserves your attention.</p>}<button className="text-link" onClick={() => setActive("life")}>VIEW LIFE WORKSPACE <span>↗</span></button></section>
+                  <section className="situational-card goals-card"><div className="situational-card-kicker">01 <span>/</span> TODAY&apos;S GOALS</div><h3>Your direction for today</h3>{focusState === "loading" ? <p className="situational-muted">Checking your saved focus list…</p> : focusState === "unavailable" ? <p className="situational-muted">Your focus list is temporarily unavailable. Open Life to check its connection.</p> : openTasks.length ? <><p className="goals-summary">{openTasks.length} open {openTasks.length === 1 ? "priority" : "priorities"} <span>·</span> {completedTasks} completed</p><ul className="brief-task-list">{openTasks.slice(0,3).map((task) => <li key={task.id}><i />{task.title}</li>)}</ul></> : <p className="situational-muted">Your focus list is clear. Add a priority in Life when something deserves your attention.</p>}<button className="text-link" onClick={() => setActive("life")}>VIEW LIFE WORKSPACE <span>↗</span></button></section>
                   <section className="situational-card attention-card"><div className="situational-card-kicker">02 <span>/</span> UPCOMING &amp; ATTENTION</div><h3>The next important moments</h3><div className="attention-row"><span className="attention-tag next">NEXT</span><p>Calendar and deadline connections are not configured yet.</p></div><div className="attention-row"><span className="attention-tag alert">ALERT</span><p>Verified exceptions will be surfaced here when available.</p></div><div className="attention-row"><span className="attention-tag waiting">WAITING</span><p>No unverified reminders or invented urgency.</p></div></section>
                   <section className="situational-card pulse-card"><div className="situational-card-kicker">03 <span>/</span> LIFE PULSE</div><h3>A wider perspective</h3><p className="pulse-intro">A high-level pulse across the domains you choose to connect.</p><div className="pulse-domains"><div><i className="pulse-life" /><span>LIFE</span><b>{focusState === "ready" ? "ACTIVE" : "CHECKING"}</b></div><div><i className="pulse-academics" /><span>LEARNING</span><b>NOT CONNECTED</b></div><div><i className="pulse-finance" /><span>FINANCE</span><b>NOT CONNECTED</b></div><div><i className="pulse-career" /><span>CAREER</span><b>NOT CONNECTED</b></div><div><i className="pulse-personal" /><span>PERSONAL</span><b>FOUNDATION</b></div></div><small>Only verified signals are shown. Domain availability is not a performance score.</small></section>
                   <div className="principle-note"><span>THE PHOENIX PRINCIPLE</span><p>See the whole picture. Give your attention to what matters. Keep ownership of every decision.</p></div>
