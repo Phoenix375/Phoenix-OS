@@ -77,7 +77,7 @@ export default function Home() {
               </div>
 
               <div className="workspace-grid"><div className="workspace-main"><FocusList /></div><aside className="insight-card"><div className="overline">THE PHOENIX PRINCIPLE</div><div className="insight-mark">“</div><h3>A system that sees the whole picture helps you make better moves.</h3><p>Your information should work together — not live in disconnected apps.</p><span className="insight-line" /></aside></div>
-              <footer className="page-footer"><span>PHOENIX OS <b>·</b> YOUR LIFE, CONNECTED</span><span>EARLY FOUNDATION <i>·</i> LIVE DATA CONNECTIONS NOT YET ENABLED</span></footer>
+              <footer className="page-footer"><span>PHOENIX OS <b>·</b> YOUR LIFE, CONNECTED</span><span>FOCUS LIST CLOUD SYNC ENABLED <i>·</i> OTHER MODULES IN DEVELOPMENT</span></footer>
             </>
           ) : (
             <section className="module-view"><div className="module-breadcrumb">YOUR SPACE / {current.label.toUpperCase()}</div><div className="module-view-icon">{current.icon}</div><div className="overline">{current.status}</div><h1>{current.label}<em>, in focus.</em></h1><p>{current.detail}. This domain is part of the Phoenix OS architecture. Its workflows and secure data connections are being built in stages.</p><div className="module-view-panel"><span className="panel-orb">✳</span><div><strong>This domain is being prepared.</strong><p>Its tools will connect to your Personal AI while keeping your information under your control.</p></div></div><button className="back-home" onClick={() => setActive("overview")}>← Back to your overview</button></section>
