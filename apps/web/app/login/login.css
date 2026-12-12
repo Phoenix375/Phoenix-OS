@@ -25,3 +25,9 @@
 .login-auth-links button:disabled{opacity:.45;cursor:not-allowed}
 [data-theme="light"] .login-auth-links button{color:#167c78}
 .login-card h1{line-height:1.15}
+
+.login-google-button{width:100%;display:flex;align-items:center;justify-content:center;gap:10px;margin-top:12px;padding:12px 14px;border:1px solid rgba(174,210,235,.24);border-radius:7px;background:rgba(255,255,255,.055);color:#eaf4fa;font-size:10px;font-weight:650;cursor:pointer}
+.login-google-button span{font-size:15px;font-weight:800;color:#8be5e8}
+.login-google-button:disabled{opacity:.5;cursor:not-allowed}
+[data-theme="light"] .login-google-button{background:#fff;border-color:#d4dfda;color:#243a42}
+[data-theme="light"] .login-google-button span{color:#167c78}
