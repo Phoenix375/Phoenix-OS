@@ -106,6 +106,25 @@ export default function LoginPage() {
     }
   }
 
+  async function signInWithGoogle() {
+    setBusy(true);
+    setMessage("");
+    try {
+      const redirectTo = new URL("/auth/callback", window.location.origin);
+      const next = new URLSearchParams(window.location.search).get("next");
+      if (next?.startsWith("/") && !next.startsWith("//")) redirectTo.searchParams.set("next", next);
+      const { error } = await createClient().auth.signInWithOAuth({
+        provider: "google",
+        options: { redirectTo: redirectTo.toString() },
+      });
+      if (error) throw error;
+    } catch (error) {
+      const detail = error instanceof Error ? error.message : "";
+      setMessage(detail || "Google sign-in couldn't be started. Please try again.");
+      setBusy(false);
+    }
+  }
+
   async function requestPasswordReset() {
     if (!email.trim()) {
       setMessage("Enter your account email first, then choose “Forgot password?”.");
@@ -155,6 +174,7 @@ export default function LoginPage() {
           </>}
           <button type="submit" disabled={busy || (mode !== "recovery" && !email.trim()) || (mode !== "magic" && !password)}>{busy ? "Please wait…" : mode === "recovery" ? "Save new password" : mode === "magic" ? "Email me a sign-in link" : "Sign in securely"} <span>↗</span></button>
         </form>
+        {mode === "password" && <button type="button" className="login-google-button" onClick={signInWithGoogle} disabled={busy}><span aria-hidden="true">G</span> Continue with Google</button>}
         {mode === "password" && <div className="login-auth-links"><button type="button" onClick={requestPasswordReset} disabled={busy}>Forgot password?</button><button type="button" onClick={() => { setMode("magic"); setMessage(""); }}>Use an email sign-in link</button></div>}
         {mode === "magic" && <div className="login-auth-links"><button type="button" onClick={() => { setMode("password"); setMessage(""); }}>Back to password sign-in</button></div>}
         {mode === "recovery" && <div className="login-auth-links"><button type="button" onClick={() => { setMode("password"); setPassword(""); setMessage(""); window.history.replaceState({}, "", "/login"); }}>Back to sign in</button></div>}
