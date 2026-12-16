@@ -2,6 +2,7 @@
 
 import { FormEvent, useEffect, useState } from "react";
 import { createClient } from "../../lib/supabase/client";
+import { safeInternalPath } from "@/lib/safe-redirect";
 import "./login.css";
 
 type ThemePreference = "system" | "light" | "dark";
@@ -68,13 +69,14 @@ export default function LoginPage() {
         const { error } = await supabase.auth.signInWithPassword({ email: email.trim(), password });
         if (error) throw error;
         const next = new URLSearchParams(window.location.search).get("next");
-        window.location.assign(next?.startsWith("/") && !next.startsWith("//") ? next : "/");
+        window.location.assign(safeInternalPath(next, window.location.origin));
         return;
       }
       if (mode === "magic") {
         const redirectTo = new URL("/auth/callback", window.location.origin);
         const next = new URLSearchParams(window.location.search).get("next");
-        if (next?.startsWith("/") && !next.startsWith("//")) redirectTo.searchParams.set("next", next);
+        const safeNext = safeInternalPath(next, window.location.origin);
+        if (safeNext !== "/") redirectTo.searchParams.set("next", safeNext);
         const { error } = await supabase.auth.signInWithOtp({
           email: email.trim(),
           options: { emailRedirectTo: redirectTo.toString(), shouldCreateUser: false },
@@ -112,7 +114,8 @@ export default function LoginPage() {
     try {
       const redirectTo = new URL("/auth/callback", window.location.origin);
       const next = new URLSearchParams(window.location.search).get("next");
-      if (next?.startsWith("/") && !next.startsWith("//")) redirectTo.searchParams.set("next", next);
+      const safeNext = safeInternalPath(next, window.location.origin);
+      if (safeNext !== "/") redirectTo.searchParams.set("next", safeNext);
       const { error } = await createClient().auth.signInWithOAuth({
         provider: "google",
         options: { redirectTo: redirectTo.toString() },
