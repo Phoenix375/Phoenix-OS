@@ -74,31 +74,33 @@ npm run build
 The current feature branch contains:
 
 - Responsive Phoenix OS overview and seven-module navigation shell.
-- Personal Digital Twin visual direction and an initial focus list (stored locally in the current browser only).
-- Supabase email magic-link sign-in and PKCE callback.
-- Cookie-backed server-side sessions and JWT claim verification in Next.js middleware.
-- Protected workspace routes and sign-out.
-- Preview-only encrypted Supabase configuration in Vercel.
+- Daily Phoenix Spark, situational-awareness panels and separate Light / Dark / System appearance modes.
+- Supabase Auth password sign-in, password-recovery flow, magic-link sign-in and a Google OAuth sign-in entry point.
+- Cookie-backed server-side sessions, PKCE callback, JWT claim verification in Next.js middleware and sign-out.
+- A Focus List UI with server actions that read and write the `user_app_settings` table under the authenticated user ID. The table's existence, unique constraint and row-level security policies still require live database verification; cloud persistence must not be treated as verified until that check and an end-to-end test pass.
 - GitHub Actions checks for dependency installation, lint, TypeScript and production build.
+- A Vercel preview deployment from `build/phoenix-os-foundation`.
 
 ## Not yet complete
 
 The preview is an early foundation, not a production-ready operating system. Still to build and verify:
 
-- End-to-end authentication using the configured Supabase redirect allowlist.
+- Complete end-to-end authentication, including Google provider configuration and Supabase redirect allowlisting.
+- Verify Focus List persistence, database schema, grants and RLS.
 - Persistent owner-controlled profile and Memory Vault, including consent, provenance, export and deletion.
 - Functional workflows and persistence for the seven modules.
 - Live NEXORA integration after validating its API boundary and authorization model.
-- Phoenix AI read/action interfaces with granular permissions, approvals and auditability.
+- Phoenix AI read/action interfaces with granular permissions, approvals and auditability; voice capture and speech output.
 - Analytics pipelines, tests, monitoring and production release hardening.
 
 The current implementation deliberately avoids modifying existing Supabase tables or user data until schema, grants, row-level security, storage policies and integration boundaries are verified.
 
 ## Development principles
 
-- Keep `main` stable; develop through focused branches and pull requests.
+- Keep `main` stable; develop through focused branches and reviewable pull requests.
 - Never commit secrets, access tokens or real user data.
 - Make database changes through reviewed, version-controlled migrations.
 - Test authorization at both application and database layers.
 - Do not describe planned functionality as implemented.
 - Do not connect modules directly to another module's private tables.
+- Production deployment, database changes and merge to `main` require explicit approval.
