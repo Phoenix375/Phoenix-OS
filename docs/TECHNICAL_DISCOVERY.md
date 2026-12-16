@@ -1,75 +1,93 @@
 # Phoenix OS — Technical Discovery Snapshot
 
-**Date:** 2026-12-09 (updated after initial application foundation)  
-**Scope:** Read-only repository, supplied report, prototype archive and connected Supabase project discovery.  
-**Status:** Initial baseline; not a production-readiness or security certification.
+**Date:** 2026-12-16  
+**Scope:** Read-only GitHub, Vercel and Supabase inspection plus feature-branch source review.  
+**Status:** Current engineering snapshot; not a production-readiness or security certification.
 
 ## 1. GitHub repository
 
 Repository: [Phoenix375/Phoenix-OS](https://github.com/Phoenix375/Phoenix-OS)
 
-Reviewed branches:
-- `main`
-- `build/phoenix-os-foundation`
+Active implementation branch: `build/phoenix-os-foundation`  
+Pull request: [#1 — Build Phoenix OS foundation](https://github.com/Phoenix375/Phoenix-OS/pull/1)
 
-The repository now contains a runnable Next.js App Router application in `apps/web`, an npm workspace root, Supabase SSR client helpers, email magic-link sign-in, a PKCE callback, sign-out, middleware route protection, a responsive overview shell, seven-domain navigation and a browser-local Focus List. The feature branch also contains architecture, governance, security and build documentation.
+The pull request remains open, draft and unmerged. The inspected head is `f32a8eb354e5474b8684113fdc146a7b43b27174`. GitHub Actions workflow run `48997853822` completed successfully, and the GitHub commit status reports Vercel success.
 
-The current application is an early preview foundation. Domain screens are placeholders, the Focus List is device-local rather than account-synchronised, and Phoenix AI is a non-connected interface. Authentication code is present, but a real email sign-in round trip and redirect allowlist configuration have not yet been verified.
+The repository contains a Next.js App Router application, Supabase SSR helpers, PKCE callback, sign-out route, middleware route protection, a responsive seven-module shell, Phoenix Spark, theme controls, a Focus List and authentication UI.
 
-The root and web workspace package manifests are present. The CI workflow currently installs with `npm install`; a committed lockfile and deterministic `npm ci` workflow remain repository hygiene work.
+The login page currently offers password sign-in, password recovery, email magic-link sign-in and a Google OAuth entry point. Google OAuth code is present, but the Google OAuth client and Supabase Google provider have not been confirmed configured. No complete real-user authentication round trip has been verified in this audit.
 
-## 2. Supplied technical overview and prototype
+The Focus List server actions read and upsert `user_app_settings` using the authenticated user ID and key `phoenix.focus_tasks.v1`. The actual table, unique constraint on `user_id,setting_key`, grants and RLS policies could not be inspected in this session. Therefore cloud persistence is implemented in code but is not yet verified against the live database.
 
-The supplied `Phoenix_OS_Technical_Overview_Report.pdf` establishes the product direction:
-- Seven modules: Overview, Academics, Finance, Career, Personal, Life and Analytics.
-- Phoenix AI is a permission-aware cross-module intelligence layer, not an eighth module.
-- NEXORA is the academic product boundary; avoid duplicating its academic domain logic.
-- Intended architecture is a modular monolith with module-owned records and derived Analytics.
-- Consequential AI actions require explicit user approval.
+No root or web workspace `package-lock.json` was found. CI currently uses `npm install`, not deterministic `npm ci`; lockfile and reproducible-install work remains outstanding.
 
-The report's historical database counts and frontend observations are explicitly provisional and must not be treated as current live-system facts.
+## 2. Vercel deployment
 
-The separately uploaded `phoenix_growth_os_frontend-10.zip` was inspected. It contains a single `index.html` and `README.txt` prototype. Its sections are Overview, Review, Diary, Bible, Analytics and Weekly. It uses browser LocalStorage and does not establish a live Supabase connection or authentication flow. Preserve it as a legacy reference; do not overwrite it or assume it is the latest source.
+Project: `phoenix-os`  
+Project ID: `prj_Lt7lQpDkeBA0B9dxt3tN7CIwEda4`  
+Feature branch: `build/phoenix-os-foundation`
 
-## 3. Phoenix Growth OS Supabase project
+Latest inspected preview deployment:
+[https://phoenix-1fqxluqx4-phoenix375-dev.vercel.app](https://phoenix-1fqxluqx4-phoenix375-dev.vercel.app)
+
+Deployment ID: `dpl_D8j4ARmfdrQvfNmma5K7DTAzavfV`  
+State: `READY`  
+Commit: `f32a8eb354e5474b8684113fdc146a7b43b27174`
+
+This is a preview deployment. No production deployment or merge to `main` was performed or approved. Preview access may be subject to Vercel Deployment Protection.
+
+## 3. Supabase project and database access
 
 Project reference: `qnupjgwzyxindriqfmlr`  
 Project name: `Phoenix-growth-os`  
 Region: `eu-central-1`  
-Reported project state: `ACTIVE_HEALTHY`  
-PostgreSQL: 17.11
+Project metadata status: `ACTIVE_HEALTHY`  
+PostgreSQL: 17.12
 
-Read-only discovery confirmed the project metadata and returned no deployed Edge Functions. Attempts to list public tables with verbose schema details and database migrations both failed because the database connection timed out. No schema, migration, policy, grant, storage, or data changes were made.
+The project metadata endpoint reports the project as active and healthy. However, live inspection is currently inconsistent:
+- Table and extension introspection failed with PostgreSQL error `28P01` (password authentication failed for `supabase_read_only_user`).
+- Migration listing failed with PostgreSQL error `28P01` (password authentication failed for `postgres`).
+- Supabase issue checks reported their security, performance and health checks as unavailable, with a hibernation message.
+- The 24-hour log queries returned no rows.
 
-**Open blocker:** Complete database metadata and security inspection when the database connection is available. Do not infer that the database is empty or secure from the timeout.
+These failures do not establish that the database is empty, healthy, secure, or hibernated. They establish that this session cannot currently inspect the database. No schema, migration, policy, grant, storage or user-data changes were made.
+
+**Open blocker:** Restore reliable read-only database introspection, then inspect tables, constraints, grants, RLS policies, views, functions, triggers, storage buckets and Auth configuration before making database changes. Do not reset credentials or alter production configuration without the owner's involvement.
 
 ## 4. NEXORA boundary
 
-NEXORA remains a separate project and owns academic workflows, question banks, assessments, attempts, grading and academic reports. Phoenix OS Academics should provide the integrated user experience and consume NEXORA through a documented interface. The integration mode must be selected after inspecting the actual NEXORA application and deployment state.
+NEXORA remains a separate academic product and owns academic workflows, question banks, assessments, attempts, grading and academic reports. Phoenix OS Academics should provide the integrated personal experience and consume NEXORA through a documented interface. Runtime integration is not verified.
 
 ## 5. Current verified status
 
 | Area | Evidence-based status |
 |---|---|
-| Product direction | Documented |
-| GitHub application foundation | Implemented on `build/phoenix-os-foundation` |
-| CI lint/typecheck/build | Passing on latest inspected commit |
-| Vercel preview | READY for latest inspected commit |
-| Supabase Auth code | Implemented; end-to-end email flow not yet verified |
-| Phoenix Supabase database | Project metadata accessible; DB introspection timed out |
-| Phoenix Edge Functions | None returned by earlier listing |
+| Product direction and module ownership | Documented |
+| Seven-module application shell | Implemented on feature branch |
+| Overview, Phoenix Spark and theme controls | Implemented; manual QA outstanding |
+| Login UI | Password, recovery, magic link and Google entry point implemented |
+| Google OAuth provider | Configuration and round-trip test pending |
+| Focus List | Server persistence code present; live schema/RLS and round-trip unverified |
+| GitHub CI | Latest inspected run passed |
+| Vercel preview | READY for inspected feature-branch commit |
+| Supabase project metadata | Accessible; reports ACTIVE_HEALTHY |
+| Supabase DB introspection | Blocked by database password-authentication failures |
+| Phoenix Edge Functions | No functions returned in the previous inspection |
+| Phoenix AI and voice | Not connected |
 | NEXORA integration | Boundary documented; live integration not verified |
 | Production release | Not approved or verified |
 
-## 6. Next gates
+## 6. Next engineering gates
 
-1. Verify Supabase Auth redirect configuration and complete an end-to-end magic-link sign-in/sign-out test.
-2. Retry Phoenix Supabase schema, migrations, grants, RLS, functions and storage discovery before any schema change.
-3. Add a committed npm lockfile and deterministic CI installation.
-4. Add automated component, integration and end-to-end tests, including unauthenticated and cross-user authorization cases.
-5. Design and implement the owner-controlled Memory Vault only after the live database security review.
-6. Build one real module at a time with persistence, authorization and tests.
+1. Restore read-only Supabase database inspection and verify the existing schema and security posture.
+2. Verify `user_app_settings` and the Focus List's ownership, RLS and uniqueness requirements; only then run a real persistence test.
+3. Complete Supabase Auth redirect allowlisting and configure Google OAuth.
+4. Perform browser QA of login, callback, protected routes, sign-out, module navigation, themes and Focus List.
+5. Add a committed lockfile and deterministic CI installation.
+6. Add automated tests for authentication, protected routes and cross-user access denial.
+7. Build one persistent module vertical slice at a time; integrate NEXORA through its established boundary.
+8. Connect Phoenix AI only after permission-scoped read/action interfaces, approvals and auditability are in place.
 
 ## Safety boundary
 
-This discovery was read-only. No production deployment, database migration, schema mutation, data write, credential change, or merge to `main` was performed.
+This inspection was read-only. No production deployment, database migration, schema mutation, data write, credential change, or merge to `main` was performed.
