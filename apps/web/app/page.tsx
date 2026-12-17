@@ -238,7 +238,7 @@ export default function Home() {
                 {focusState==="loading" ? <p className="overview-muted">Checking your Life focus list…</p> : focusState==="unavailable" ? <p className="overview-muted">Your private focus data is unavailable in this preview session.</p> : openTasks.length ? <><p className="overview-muted">Open commitments from Life, shown here as a short attention queue.</p><div className="overview-upcoming-list">{openTasks.slice(0,4).map((task,index)=><div key={task.id}><span>{String(index+1).padStart(2,"0")}</span><b>{task.title}</b></div>)}</div><button type="button" className="panel-action panel-action-wide" onClick={()=>setActive("life")}>REVIEW ALL IN LIFE ↗</button></> : <p className="overview-muted">No open commitments are currently available to surface.</p>}
               </section>
             </section>
-           : active === "life" ? (
+          ) : active === "life" ? (
             <section className="module-workspace"><div className="module-breadcrumb">PHOENIX LIFE / YOUR LIFE</div><div className="overline">GOALS <span>/</span> HABITS <span>/</span> ROUTINES</div><h1>Your life, <em>in motion.</em></h1><p className="module-intro">A practical space for the commitments and priorities that shape your days.</p><FocusList /></section>
           ) : (
             <section className="module-workspace module-view module-blueprint" data-domain={active}>
