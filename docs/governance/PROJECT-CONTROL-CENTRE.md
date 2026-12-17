@@ -10,7 +10,7 @@
 
 | Project | Current verified stage | Application implementation | Immediate focus |
 |---|---|---|---|
-| Phoenix OS | Repository foundation and initial governance documentation | Not started in the GitHub repository | Complete technical discovery and confirm platform foundation |
+| Phoenix OS | Application foundation and preview deployment | Next.js shell, seven-domain navigation and Supabase Auth code on feature branch; latest CI passing and Vercel preview READY | Verify auth end-to-end, inspect DB security, add deterministic builds and tests |
 | NEXORA | Infrastructure, discovery, security remediation evidence and planning documentation | Not started according to its current README/backlog | Close remaining security/integration gates, approve design, then scaffold |
 
 ## Ownership
@@ -41,21 +41,22 @@ See the [Four-Account Operating Charter](../governance/FOUR-ACCOUNT-OPERATING-CH
 - [ ] Frontend framework and package manager confirmed.
 - [ ] Supabase project/schema/migrations/functions/storage/policies audited.
 - [ ] NEXORA integration contracts documented and agreed.
-- [ ] Application scaffold and CI established.
-- [ ] Authentication, authorization and account lifecycle implemented.
-- [ ] Module foundations implemented and tested.
+- [x] Application scaffold and CI established on feature branch.
+- [x] Initial Supabase authentication implementation committed (end-to-end verification pending).
+- [ ] Account lifecycle and cross-user authorization tests completed.
+- [ ] Persistent module foundations implemented and tested.
 
-**Status note:** The repository contains documentation and project scaffolding files, not the production application. The previously inspected uploaded ZIP was a single-file localStorage prototype with six sections; it is not evidence of a completed seven-module Phoenix OS or a connected Supabase application. The uploaded prototype has not been verified as committed to this GitHub repository.
+**Status note:** The feature branch now contains a runnable Next.js application shell, Supabase Auth implementation and a READY Vercel preview. It is not production-ready: module workflows are placeholders, Focus List data is browser-local, AI is not connected, and authentication still needs an end-to-end test. The previously inspected ZIP remains a legacy localStorage prototype and is not treated as the current application source.
 
 ### Priority backlog
 
 | Priority | Work item | Why it matters | Exit evidence |
 |---|---|---|---|
-| P0 | Complete technical discovery of the existing prototype and available source | Prevent loss of useful work and avoid designing against assumptions | Inventory and migration/preservation decision committed |
+| P0 | Complete Supabase Auth redirect setup and end-to-end verification | Prove sign-in, protected routes, session refresh and sign-out | Verified email magic-link round trip and route tests |
 | P0 | Audit the actual Phoenix Supabase environment | Establish the real schema, access controls, grants, storage and function state | Audited schema/security report and tested authorization |
-| P0 | Confirm stack and local development workflow | Avoid premature scaffolding and incompatible tooling | Approved stack ADR and reproducible setup |
-| P0 | Define NEXORA integration contract | Keep academic ownership separate and avoid duplicated logic | Versioned interface, ownership and failure-handling document |
-| P1 | Establish app shell, CI and test foundations | Create a reliable delivery baseline | Install, lint, typecheck, test and build checks pass |
+| P0 | Add lockfile and deterministic CI | Make dependency installation reproducible | Committed lockfile and `npm ci` checks pass |
+| P0 | Add automated application and authorization tests | Prevent regressions and cross-user data exposure | Unit/integration/e2e checks pass in CI |
+| P1 | Build owner-controlled Memory Vault | Establish trustworthy personal context and user control | Persisted CRUD, consent, provenance, export/delete and two-user tests |
 | P1 | Implement shared identity/security foundation | Required before storing real personal or financial data | Auth lifecycle, authorization and cross-user tests pass |
 | P1 | Deliver module foundations incrementally | Build the seven-module experience without a monolithic UI | Module acceptance checks and tests pass |
 

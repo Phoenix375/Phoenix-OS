@@ -1,0 +1,12 @@
+{
+  "name": "phoenix-os",
+  "version": "0.1.0",
+  "private": true,
+  "workspaces": ["apps/web"],
+  "scripts": {
+    "dev": "npm run dev --workspace @phoenix-os/web",
+    "build": "npm run build --workspace @phoenix-os/web",
+    "lint": "npm run lint --workspace @phoenix-os/web",
+    "typecheck": "npm run typecheck --workspace @phoenix-os/web"
+  }
+}
