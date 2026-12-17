@@ -190,11 +190,15 @@ export default function Home() {
               </section>
 
               <section className="overview-box overview-goals">
-                <div className="overview-box-head"><div><div className="control-eyebrow">03 / TODAY&#39;S GOALS</div><h2>Direction for today</h2></div><span className="overview-box-index">LIFE</span></div>
-                <div className="overview-status-mark">◎</div>
-                <b className="overview-empty-title">Goal tracking lives in Life</b>
-                <p>Keep goals and progress in their dedicated workspace. This panel will surface verified priorities here without copying the full goal list.</p>
-                <button type="button" className="panel-action panel-action-wide" onClick={()=>setActive("life")}>OPEN LIFE GOALS ↗</button>
+                <div className="overview-box-head"><div><div className="control-eyebrow">03 / OPERATIONAL SIGNALS</div><h2>Focus telemetry</h2></div><span className="overview-box-index">LIVE DATA</span></div>
+                <div className="overview-control-grid">
+                  <div><span>OPEN COMMITMENTS</span><b>{focusState === "ready" ? openTasks.length : "—"}</b></div>
+                  <div><span>COMPLETED</span><b>{focusState === "ready" ? focusTasks.filter((task) => task.done).length : "—"}</b></div>
+                  <div><span>DATA SOURCE</span><b>Life focus list</b></div>
+                  <div><span>DATA STATE</span><b>{focusState === "ready" ? "Available" : focusState === "loading" ? "Checking" : "Unavailable"}</b></div>
+                </div>
+                <p className="overview-muted" style={{marginTop: "12px"}}>A compact readout of verified focus activity. No deadlines or priorities are inferred.</p>
+                <button type="button" className="panel-action panel-action-wide" onClick={()=>setActive("life")}>OPEN LIFE WORKSPACE ↗</button>
               </section>
 
               <section className="overview-box overview-profile">
