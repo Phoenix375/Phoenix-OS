@@ -683,3 +683,71 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid color
  .telemetry-list span{font-size:6px}
  .telemetry-list b{font-size:5px}
 }
+
+
+/* Domain workspaces — explicit contracts, entities and operational gates */
+.module-blueprint{max-width:1500px!important;padding-top:28px!important}
+.blueprint-title-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,290px);gap:25px;align-items:end;margin-bottom:21px}
+.blueprint-title-row .overline{font-size:8px;letter-spacing:.13em;color:var(--teal)}
+.blueprint-title-row h1{font-size:clamp(37px,4vw,55px);letter-spacing:-.065em;margin:12px 0 0;color:var(--ink)}
+.blueprint-title-row h1 em{font-style:normal;color:var(--teal)}
+.blueprint-title-row .module-intro{max-width:780px;font-size:12px;line-height:1.8;color:var(--muted);margin:12px 0 0}
+.blueprint-maturity{display:grid;gap:7px;padding:14px 15px;border:1px solid var(--line);border-radius:9px;background:var(--paper)}
+.blueprint-maturity>span,.blueprint-meta-grid span{font:7px 'DM Mono',monospace;letter-spacing:.11em;color:var(--soft)}
+.blueprint-maturity>b{font:8px 'DM Mono',monospace;letter-spacing:.05em;color:var(--status-warning)}
+.blueprint-maturity>small{font-size:7px;line-height:1.5;color:var(--muted)}
+.blueprint-meta-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:15px}
+.blueprint-meta-grid>div{display:grid;gap:7px;padding:12px 14px;border:1px solid var(--line);border-radius:8px;background:var(--paper)}
+.blueprint-meta-grid b{font:8px 'DM Mono',monospace;color:var(--ink);letter-spacing:.035em}
+.blueprint-grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(260px,.8fr);gap:14px;align-items:start}
+.blueprint-main,.blueprint-side{display:grid;gap:13px;min-width:0}
+.blueprint-panel{padding:19px 20px;border:1px solid var(--line);border-radius:11px;background:var(--paper);box-shadow:var(--shadow)}
+.blueprint-panel-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:14px}
+.blueprint-panel-head>span{font:7px 'DM Mono',monospace;letter-spacing:.08em;color:var(--soft);border:1px solid var(--line);padding:6px 7px;border-radius:5px;white-space:nowrap}
+.blueprint-panel h2{font-size:17px;letter-spacing:-.035em;color:var(--ink);margin:0}
+.blueprint-panel-head p,.blueprint-panel>p{font-size:9px;line-height:1.75;color:var(--muted);margin:7px 0 0}
+.blueprint-workflows{display:grid}
+.blueprint-workflows>div{display:grid;grid-template-columns:29px minmax(0,1fr) auto;align-items:center;gap:9px;padding:11px 0;border-top:1px solid var(--line)}
+.blueprint-workflows>div>span,.blueprint-controls>div>span{font:8px 'DM Mono',monospace;color:var(--teal)}
+.blueprint-workflows b{font-size:10px;font-weight:500;color:var(--ink)}
+.blueprint-workflows i{font:6px 'DM Mono',monospace;font-style:normal;letter-spacing:.07em;color:var(--soft)}
+.blueprint-entities{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.blueprint-entities>div{display:grid;gap:7px;padding:11px;border:1px solid var(--line);border-radius:7px;background:var(--paper-2);min-width:0}
+.blueprint-entities span{font:6px 'DM Mono',monospace;letter-spacing:.08em;color:var(--teal)}
+.blueprint-entities b{font-size:9px;line-height:1.45;color:var(--ink);font-weight:600}
+.blueprint-entities small{font:6px 'DM Mono',monospace;color:var(--soft);letter-spacing:.045em}
+.blueprint-io{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.blueprint-io>div{padding:12px;border:1px solid var(--line);border-radius:8px;background:var(--paper-2)}
+.blueprint-io h3{font:7px 'DM Mono',monospace;letter-spacing:.1em;color:var(--teal);margin:0 0 10px}
+.blueprint-io p{display:flex;gap:8px;align-items:flex-start;font-size:8px;line-height:1.55;color:var(--muted);margin:7px 0}
+.blueprint-io p i{font-style:normal;color:var(--teal)}
+.blueprint-controls{display:grid;gap:10px;margin-top:15px}
+.blueprint-controls>div{display:grid;grid-template-columns:22px minmax(0,1fr);gap:8px;font-size:8px;line-height:1.6;color:var(--muted)}
+.blueprint-status-panel ol{padding-left:18px;margin:14px 0;display:grid;gap:9px}
+.blueprint-status-panel li{font-size:8px;line-height:1.6;color:var(--muted);padding-left:3px}
+.blueprint-warning{display:block;padding:9px;border:1px solid color-mix(in srgb,var(--status-warning) 35%,var(--line));border-radius:6px;background:color-mix(in srgb,var(--status-warning) 7%,var(--paper));font:6px 'DM Mono',monospace;letter-spacing:.08em;color:var(--status-warning)}
+.module-blueprint .back-home{margin-top:22px}
+@media(max-width:900px){.blueprint-grid{grid-template-columns:1fr}.blueprint-side{grid-template-columns:repeat(2,minmax(0,1fr))}.blueprint-status-panel{grid-column:1/-1}}
+@media(max-width:700px){
+ .module-blueprint{padding-top:19px!important}
+ .blueprint-title-row{grid-template-columns:1fr;gap:14px}
+ .blueprint-title-row h1{font-size:36px}
+ .blueprint-title-row .module-intro{font-size:10px}
+ .blueprint-maturity{padding:11px}
+ .blueprint-meta-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+ .blueprint-meta-grid>div{padding:10px}
+ .blueprint-meta-grid span{font-size:6px}
+ .blueprint-meta-grid b{font-size:7px}
+ .blueprint-panel{padding:15px 12px}
+ .blueprint-panel h2{font-size:15px}
+ .blueprint-panel-head>span{font-size:6px}
+ .blueprint-workflows>div{grid-template-columns:22px minmax(0,1fr) auto;gap:6px}
+ .blueprint-workflows b{font-size:8px}
+ .blueprint-workflows i{font-size:5px}
+ .blueprint-entities{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .blueprint-entities>div{padding:9px}
+ .blueprint-entities b{font-size:8px}
+ .blueprint-io{grid-template-columns:1fr;gap:7px}
+ .blueprint-side{grid-template-columns:1fr}
+ .blueprint-status-panel{grid-column:auto}
+}
