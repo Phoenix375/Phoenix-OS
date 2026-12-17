@@ -18,6 +18,15 @@ export async function updateSession(request: NextRequest) {
   let response = NextResponse.next({ request });
   response.headers.set("Cache-Control", PRIVATE_NO_STORE);
 
+  // Developer preview: let the owner inspect the dashboard without signing in.
+  // This is deliberately limited to the root dashboard on this exact Vercel Preview
+  // branch. API routes, server actions, and all non-preview deployments stay protected.
+  const isOwnerDevelopmentPreview =
+    process.env.VERCEL_ENV === "preview" &&
+    process.env.VERCEL_GIT_COMMIT_REF === "build/phoenix-os-foundation" &&
+    request.nextUrl.pathname === "/";
+  if (isOwnerDevelopmentPreview) return response;
+
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const key = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
 
