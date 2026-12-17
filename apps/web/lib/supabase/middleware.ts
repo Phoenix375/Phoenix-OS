@@ -28,17 +28,20 @@ export async function updateSession(request: NextRequest) {
 
   // Verify the JWT with Supabase Auth; do not trust a cookie-only session read.
   const { data } = await supabase.auth.getClaims();
-  const isLogin = request.nextUrl.pathname.startsWith("/login");
+  const isLogin = request.nextUrl.pathname === "/login";
+  const isRecovery = isLogin && request.nextUrl.searchParams.get("recovery") === "1";
   const isAuthCallback = request.nextUrl.pathname.startsWith("/auth");
 
   if (!data?.claims && !isLogin && !isAuthCallback) {
     const destination = request.nextUrl.clone();
     destination.pathname = "/login";
-    destination.searchParams.set("next", request.nextUrl.pathname);
+    destination.searchParams.set("next", request.nextUrl.pathname + request.nextUrl.search);
     return NextResponse.redirect(destination);
   }
 
-  if (data?.claims && isLogin) {
+  // Password recovery needs an authenticated session on /login?recovery=1.
+  // Keep that session on the recovery screen until the new password is saved.
+  if (data?.claims && isLogin && !isRecovery) {
     const destination = request.nextUrl.clone();
     destination.pathname = "/";
     destination.search = "";
