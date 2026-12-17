@@ -23,47 +23,57 @@ export default function FocusList() {
   const [errorMessage, setErrorMessage] = useState("");
   const [legacyTasks, setLegacyTasks] = useState<FocusTaskRecord[]>([]);
   const [retryCount, setRetryCount] = useState(0);
+  const [loadRetryCount, setLoadRetryCount] = useState(0);
 
   useEffect(() => {
     let active = true;
 
     async function load() {
-      const result = await loadFocusTasks();
-      if (!active) return;
+      setSaveState("loading");
+      setErrorMessage("");
+      try {
+        const result = await loadFocusTasks();
+        if (!active) return;
 
-      if (result.error) {
-        setErrorMessage(result.error);
+        if (result.error) {
+          setErrorMessage(result.error);
+          setSaveState("error");
+          setReady(true);
+          return;
+        }
+
+        setTasks(result.tasks);
+        setCanSave(true);
+        setSaveState("saved");
+
+        // Older preview builds kept tasks in this browser. Never upload them
+        // silently: offer an explicit import so the signed-in owner chooses.
+        if (!result.hasCloudRecord) {
+          try {
+            const saved = window.localStorage.getItem(LEGACY_STORAGE_KEY);
+            if (saved) {
+              const parsed: unknown = JSON.parse(saved);
+              if (Array.isArray(parsed)) {
+                setLegacyTasks(parsed.filter(isFocusTask).slice(0, 100));
+              }
+            }
+          } catch {
+            // Ignore malformed legacy browser data without touching cloud data.
+          }
+        }
+
+        setReady(true);
+      } catch {
+        if (!active) return;
+        setErrorMessage("Your focus list could not be loaded. Check your connection and try again.");
         setSaveState("error");
         setReady(true);
-        return;
       }
-
-      setTasks(result.tasks);
-      setCanSave(true);
-      setSaveState("saved");
-
-      // Older preview builds kept tasks in this browser. Never upload them
-      // silently: offer an explicit import so the signed-in owner chooses.
-      if (!result.hasCloudRecord) {
-        try {
-          const saved = window.localStorage.getItem(LEGACY_STORAGE_KEY);
-          if (saved) {
-            const parsed: unknown = JSON.parse(saved);
-            if (Array.isArray(parsed)) {
-              setLegacyTasks(parsed.filter(isFocusTask).slice(0, 100));
-            }
-          }
-        } catch {
-          // Ignore malformed legacy browser data without touching cloud data.
-        }
-      }
-
-      setReady(true);
     }
 
     void load();
     return () => { active = false; };
-  }, []);
+  }, [loadRetryCount]);
 
   useEffect(() => {
     if (!ready || !canSave) return;
@@ -110,6 +120,11 @@ export default function FocusList() {
     }
   }
 
+  function retry() {
+    if (canSave) setRetryCount((count) => count + 1);
+    else setLoadRetryCount((count) => count + 1);
+  }
+
   const completed = tasks.filter((task) => task.done).length;
 
   return (
@@ -145,7 +160,7 @@ export default function FocusList() {
       )}
 
       {errorMessage && <p className="focus-empty" role="alert">{errorMessage}</p>}
-      {saveState === "error" && <button type="button" className="focus-import" onClick={() => setRetryCount((count) => count + 1)}>Retry saving</button>}
+      {saveState === "error" && <button type="button" className="focus-import" onClick={retry}>Retry {canSave ? "saving" : "loading"}</button>}
       <p className="focus-footnote">
         {saveState === "loading" ? "Connecting to your private workspace…" :
           saveState === "saving" ? "Saving securely to your Phoenix workspace…" :
