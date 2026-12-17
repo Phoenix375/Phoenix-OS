@@ -60,7 +60,10 @@ function dayIndex(date: Date) {
 export default function Home() {
   const [active, setActive] = useState<ModuleId>("overview");
   const [assistantOpen, setAssistantOpen] = useState(false);
-  const [mobileNavOpen, setMobileNavOpen] = useState(false);\n  const [collapsedNav, setCollapsedNav] = useState(false);\n  const [selectedMapNode, setSelectedMapNode] = useState<ModuleId>("life");\n  const [selectedPeriod, setSelectedPeriod] = useState<"30D" | "90D" | "1Y">("90D");
+  const [mobileNavOpen, setMobileNavOpen] = useState(false);
+  const [collapsedNav, setCollapsedNav] = useState(false);
+  const [selectedMapNode, setSelectedMapNode] = useState<ModuleId>("life");
+  const [selectedPeriod, setSelectedPeriod] = useState<"30D" | "90D" | "1Y">("90D");
   const [themePreference, setThemePreference] = useState<ThemePreference>("system");
   const [sparkOffset, setSparkOffset] = useState(0);
   const [focusTasks, setFocusTasks] = useState<FocusTaskRecord[]>([]);
