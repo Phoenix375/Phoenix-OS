@@ -1,8 +1,23 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 
+const PRIVATE_NO_STORE = "private, no-store, max-age=0";
+
+function preserveSession(response: NextResponse, destination: NextResponse) {
+  // A redirect must carry any rotated or cleared Supabase cookies too.
+  response.cookies.getAll().forEach((cookie) => destination.cookies.set(cookie));
+  for (const name of ["cache-control", "expires", "pragma"]) {
+    const value = response.headers.get(name);
+    if (value) destination.headers.set(name, value);
+  }
+  destination.headers.set("Cache-Control", PRIVATE_NO_STORE);
+  return destination;
+}
+
 export async function updateSession(request: NextRequest) {
   let response = NextResponse.next({ request });
+  response.headers.set("Cache-Control", PRIVATE_NO_STORE);
+
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const key = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
 
@@ -11,7 +26,7 @@ export async function updateSession(request: NextRequest) {
     const destination = request.nextUrl.clone();
     destination.pathname = "/login";
     destination.searchParams.set("setup", "missing");
-    return NextResponse.redirect(destination);
+    return preserveSession(response, NextResponse.redirect(destination));
   }
 
   const supabase = createServerClient(url, key, {
@@ -22,6 +37,7 @@ export async function updateSession(request: NextRequest) {
         response = NextResponse.next({ request });
         cookiesToSet.forEach(({ name, value, options }) => response.cookies.set(name, value, options));
         Object.entries(headers).forEach(([name, value]) => response.headers.set(name, value));
+        response.headers.set("Cache-Control", PRIVATE_NO_STORE);
       },
     },
   });
@@ -36,7 +52,7 @@ export async function updateSession(request: NextRequest) {
     const destination = request.nextUrl.clone();
     destination.pathname = "/login";
     destination.searchParams.set("next", request.nextUrl.pathname + request.nextUrl.search);
-    return NextResponse.redirect(destination);
+    return preserveSession(response, NextResponse.redirect(destination));
   }
 
   // Password recovery needs an authenticated session on /login?recovery=1.
@@ -45,7 +61,7 @@ export async function updateSession(request: NextRequest) {
     const destination = request.nextUrl.clone();
     destination.pathname = "/";
     destination.search = "";
-    return NextResponse.redirect(destination);
+    return preserveSession(response, NextResponse.redirect(destination));
   }
 
   return response;
