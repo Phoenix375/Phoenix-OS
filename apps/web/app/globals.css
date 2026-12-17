@@ -917,3 +917,150 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid color
 @media(max-width:1100px){.overview-board{grid-template-columns:minmax(170px,.75fr) minmax(340px,1.35fr) minmax(205px,.85fr);gap:10px}.overview-box{padding:13px}.overview-ai-content{grid-template-columns:115px minmax(0,1fr);gap:12px}.overview-ai-orb{width:110px;height:110px}.overview-ai-orb span{width:55px;height:55px}.overview-ai-copy h3{font-size:19px}}
 @media(max-width:850px){.overview-board{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"modules controls" "profile phoenix" "goals upcoming" "lower lower";grid-template-rows:auto}.overview-lower{grid-template-columns:1fr 1fr}}
 @media(max-width:620px){.overview-board{grid-template-columns:1fr;grid-template-areas:"controls" "phoenix" "modules" "goals" "upcoming" "profile" "lower";gap:9px;padding-top:14px}.overview-lower{grid-template-columns:1fr}.overview-box{padding:13px}.overview-box-head h2{font-size:14px}.overview-ai-content{grid-template-columns:1fr;text-align:center;gap:12px;padding:8px 0}.overview-ai-orb{width:112px;height:112px}.overview-ai-copy h3{font-size:22px}.overview-ai-copy p{margin-inline:auto}.overview-ai-foot{justify-content:center;font-size:5px}.overview-control-grid{grid-template-columns:1fr 1fr}.overview-control-actions{display:grid;grid-template-columns:1fr 1fr}.overview-control-actions .panel-action{white-space:normal;font-size:6px}.overview-daily,.overview-briefing{min-height:0}}
+
+
+/* Phoenix Overview refinement — stronger hierarchy, centre-of-gravity and instrument-panel detail. */
+.overview-board{
+  position:relative;
+  isolation:isolate;
+  gap:15px;
+  padding:26px 0 14px;
+}
+.overview-board:before{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  inset:8px -18px 0;
+  pointer-events:none;
+  opacity:.34;
+  background-image:linear-gradient(color-mix(in srgb,var(--line) 62%,transparent) 1px,transparent 1px),linear-gradient(90deg,color-mix(in srgb,var(--line) 62%,transparent) 1px,transparent 1px);
+  background-size:26px 26px;
+  mask-image:linear-gradient(180deg,transparent,#000 9%,#000 88%,transparent);
+}
+.overview-box{
+  position:relative;
+  overflow:hidden;
+  border-radius:11px;
+  box-shadow:0 8px 26px color-mix(in srgb,var(--ink) 5%,transparent);
+  transition:border-color .2s ease,box-shadow .2s ease,transform .2s ease;
+}
+.overview-box:not(.overview-phoenix):hover{
+  border-color:color-mix(in srgb,var(--domain-command) 27%,var(--line));
+  box-shadow:0 12px 30px color-mix(in srgb,var(--ink) 8%,transparent);
+}
+.overview-box-head{position:relative}
+.overview-box-head:after{
+  content:"";
+  position:absolute;
+  left:0;
+  bottom:-8px;
+  width:30px;
+  height:1px;
+  background:var(--domain-command);
+  opacity:.65;
+}
+.overview-box-index{background:var(--paper-2)}
+.overview-modules{border-left:2px solid var(--domain-command)}
+.overview-controls{border-top:2px solid var(--teal)}
+.overview-goals{border-top:2px solid var(--status-info)}
+.overview-profile{border-left:2px solid var(--domain-personal)}
+.overview-upcoming{border-right:2px solid var(--status-warning)}
+.overview-phoenix{
+  border:1px solid color-mix(in srgb,var(--domain-command) 36%,var(--line));
+  background:
+    radial-gradient(ellipse at 16% 0%,color-mix(in srgb,var(--domain-command) 10%,transparent),transparent 54%),
+    radial-gradient(ellipse at 100% 100%,color-mix(in srgb,var(--teal) 8%,transparent),transparent 48%),
+    var(--paper);
+  box-shadow:0 16px 42px color-mix(in srgb,var(--domain-command) 10%,transparent),inset 0 0 0 1px color-mix(in srgb,var(--domain-command) 5%,transparent);
+}
+.overview-phoenix:before{
+  content:"PHOENIX INTELLIGENCE CORE  /  01";
+  position:absolute;
+  top:18px;
+  right:18px;
+  font:6px 'DM Mono',monospace;
+  letter-spacing:.12em;
+  color:var(--soft);
+  opacity:.75;
+}
+.overview-phoenix .overview-box-head{margin-bottom:4px}
+.overview-phoenix .overview-ai-content{min-height:225px;grid-template-columns:minmax(150px,.72fr) minmax(0,1.28fr);gap:24px}
+.overview-ai-orb{
+  width:164px;
+  height:164px;
+  border-color:color-mix(in srgb,var(--domain-command) 55%,var(--line));
+  background:
+    radial-gradient(circle at 50% 50%,color-mix(in srgb,var(--domain-command) 17%,var(--paper)) 0%,color-mix(in srgb,var(--domain-command) 5%,var(--paper-2)) 58%,transparent 72%);
+  box-shadow:0 0 58px color-mix(in srgb,var(--domain-command) 18%,transparent),inset 0 0 36px color-mix(in srgb,var(--domain-command) 13%,transparent);
+  animation:phoenix-core-breathe 5.5s ease-in-out infinite;
+}
+.overview-ai-orb:before{inset:14px -9px;animation:phoenix-orbit 18s linear infinite}
+.overview-ai-orb:after{inset:-9px 14px;animation:phoenix-orbit 24s linear infinite reverse}
+.overview-ai-orb span{
+  width:76px;
+  height:76px;
+  font-size:37px;
+  background:radial-gradient(circle at 34% 28%,#ded4ff 0%,#a18ae9 33%,#6753aa 68%,#292044 100%);
+  box-shadow:0 0 34px color-mix(in srgb,var(--domain-command) 72%,transparent),inset 0 1px 10px #ffffff88;
+}
+.overview-ai-copy h3{font-size:clamp(24px,2.1vw,32px);line-height:1.08}
+.overview-ai-copy p{font-size:9px;max-width:410px}
+.overview-ai-kicker{letter-spacing:.16em}
+.overview-ai-foot{justify-content:space-between;letter-spacing:.09em}
+.overview-control-grid>div{position:relative;min-height:61px}
+.overview-control-grid>div:before{
+  content:"";
+  position:absolute;
+  top:9px;
+  right:9px;
+  width:4px;
+  height:4px;
+  border-radius:50%;
+  background:var(--status-success);
+  opacity:.75;
+}
+.overview-control-grid b{font-size:9px}
+.overview-goals .overview-control-grid>div:nth-child(1) b,
+.overview-goals .overview-control-grid>div:nth-child(2) b{
+  font-size:22px;
+  letter-spacing:-.06em;
+  line-height:1;
+}
+.overview-goals .overview-control-grid>div:nth-child(1),
+.overview-goals .overview-control-grid>div:nth-child(2){
+  background:color-mix(in srgb,var(--domain-command) 5%,var(--paper-2));
+}
+.overview-module-link{padding:10px 7px}
+.overview-module-icon{background:var(--paper-2)}
+.overview-module-link:hover .overview-module-icon{border-color:var(--domain-command);color:var(--domain-command)}
+.overview-daily{background:linear-gradient(145deg,color-mix(in srgb,var(--domain-command) 7%,var(--paper)),var(--paper) 72%)}
+.overview-briefing{background:linear-gradient(145deg,color-mix(in srgb,var(--teal) 5%,var(--paper)),var(--paper) 72%)}
+.overview-daily-mark{font-size:24px}
+.overview-daily h3{font-size:13px;line-height:1.5}
+.overview-upcoming-list>div{transition:padding .16s ease}
+.overview-upcoming-list>div:hover{padding-left:5px}
+@keyframes phoenix-core-breathe{
+  0%,100%{box-shadow:0 0 42px color-mix(in srgb,var(--domain-command) 13%,transparent),inset 0 0 28px color-mix(in srgb,var(--domain-command) 10%,transparent)}
+  50%{box-shadow:0 0 68px color-mix(in srgb,var(--domain-command) 23%,transparent),inset 0 0 38px color-mix(in srgb,var(--domain-command) 16%,transparent)}
+}
+@keyframes phoenix-orbit{to{transform:rotate(415deg)}}
+@media(max-width:1100px){
+  .overview-ai-orb{width:132px;height:132px}
+  .overview-ai-orb span{width:64px;height:64px}
+  .overview-phoenix .overview-ai-content{grid-template-columns:125px minmax(0,1fr);gap:15px}
+}
+@media(max-width:850px){
+  .overview-board:before{inset:5px -8px 0}
+  .overview-phoenix .overview-ai-content{grid-template-columns:140px minmax(0,1fr)}
+}
+@media(max-width:620px){
+  .overview-board{padding-top:16px}
+  .overview-phoenix:before{top:15px;right:13px;font-size:5px}
+  .overview-phoenix .overview-ai-content{grid-template-columns:1fr}
+  .overview-ai-orb{width:128px;height:128px}
+  .overview-ai-orb span{width:62px;height:62px}
+  .overview-ai-foot{gap:8px}
+}
+@media(prefers-reduced-motion:reduce){
+  .overview-ai-orb,.overview-ai-orb:before,.overview-ai-orb:after{animation:none!important}
+}
