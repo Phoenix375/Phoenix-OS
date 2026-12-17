@@ -93,7 +93,19 @@ export default function Home() {
     return () => { activeRequest = false; };
   }, []);
 
-  useEffect(() => {\n    if (!assistantOpen && !mobileNavOpen) return;\n    function handleEscape(event: KeyboardEvent) {\n      if (event.key === "Escape") {\n        setAssistantOpen(false);\n        setMobileNavOpen(false);\n      }\n    }\n    window.addEventListener("keydown", handleEscape);\n    return () => window.removeEventListener("keydown", handleEscape);\n  }, [assistantOpen, mobileNavOpen]);\n\n  function cycleTheme() {
+  useEffect(() => {
+    if (!assistantOpen && !mobileNavOpen) return;
+    function handleEscape(event: KeyboardEvent) {
+      if (event.key === "Escape") {
+        setAssistantOpen(false);
+        setMobileNavOpen(false);
+      }
+    }
+    window.addEventListener("keydown", handleEscape);
+    return () => window.removeEventListener("keydown", handleEscape);
+  }, [assistantOpen, mobileNavOpen]);
+
+  function cycleTheme() {
     const next: ThemePreference = themePreference === "system" ? "light" : themePreference === "light" ? "dark" : "system";
     window.localStorage.setItem("phoenix-theme", next);
     setThemePreference(next);
