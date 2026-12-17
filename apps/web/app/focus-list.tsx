@@ -86,7 +86,7 @@ export default function FocusList() {
   function addTask(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const title = draft.trim();
-    if (!title || tasks.length >= 100) return;
+    if (!canSave || !title || tasks.length >= 100) return;
     setTasks((current) => [{ id: crypto.randomUUID(), title, done: false, createdAt: Date.now() }, ...current]);
     setDraft("");
   }
@@ -120,8 +120,8 @@ export default function FocusList() {
       </div>
       <form className="focus-form" onSubmit={addTask}>
         <label className="sr-only" htmlFor="focus-task">Add a task</label>
-        <input id="focus-task" value={draft} onChange={(event) => setDraft(event.target.value)} maxLength={160} placeholder="What would move things forward today?" />
-        <button type="submit" disabled={!draft.trim() || tasks.length >= 100}>Add task <span aria-hidden="true">+</span></button>
+        <input id="focus-task" value={draft} onChange={(event) => setDraft(event.target.value)} maxLength={160} disabled={!canSave} placeholder="What would move things forward today?" />
+        <button type="submit" disabled={!canSave || !draft.trim() || tasks.length >= 100}>Add task <span aria-hidden="true">+</span></button>
       </form>
 
       {!ready ? <p className="focus-empty">Loading your focus list…</p> : tasks.length === 0 ? (
