@@ -751,3 +751,11 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid color
  .blueprint-side{grid-template-columns:1fr}
  .blueprint-status-panel{grid-column:auto}
 }
+
+.command-spark{margin:0 0 17px;min-height:112px;padding:18px 22px;border-color:color-mix(in srgb,var(--domain-command) 28%,var(--line));border-left:3px solid var(--domain-command);background:linear-gradient(105deg,color-mix(in srgb,var(--domain-command) 9%,var(--paper)) 0%,var(--paper) 78%)}
+.command-spark .spark-copy h2{font-size:18px;color:var(--ink)}
+.command-spark .spark-copy p{font-size:10px;color:var(--muted)}
+.command-spark .spark-label,.command-spark .spark-category{color:var(--domain-command)}
+.command-spark .spark-emblem{color:var(--domain-command);border-color:color-mix(in srgb,var(--domain-command) 35%,var(--line));background:var(--paper)}
+.command-spark .spark-refresh{color:var(--domain-command);border-color:color-mix(in srgb,var(--domain-command) 30%,var(--line));background:var(--paper)}
+@media(max-width:700px){.command-spark{padding:14px 12px;min-height:0}.command-spark .spark-copy h2{font-size:14px}.command-spark .spark-copy p{font-size:9px}}
