@@ -62,8 +62,6 @@ export default function Home() {
   const [assistantOpen, setAssistantOpen] = useState(false);
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
   const [collapsedNav, setCollapsedNav] = useState(false);
-  const [selectedMapNode, setSelectedMapNode] = useState<ModuleId>("life");
-  const [selectedPeriod, setSelectedPeriod] = useState<"30D" | "90D" | "1Y">("90D");
   const [themePreference, setThemePreference] = useState<ThemePreference>("system");
   const [sparkOffset, setSparkOffset] = useState(0);
   const [focusTasks, setFocusTasks] = useState<FocusTaskRecord[]>([]);
@@ -169,7 +167,7 @@ export default function Home() {
               <section className="overview-box overview-modules">
                 <div className="overview-box-head"><div><div className="control-eyebrow">01 / YOUR MODULES</div><h2>Life domains</h2></div><span className="overview-box-index">NAVIGATE</span></div>
                 <div className="overview-module-list">
-                  {modules.slice(1).map((item,index)=>(
+                  {modules.slice(1).map((item)=>(
                     <button type="button" className="overview-module-link" key={item.id} onClick={()=>setActive(item.id)}>
                       <span className="overview-module-icon">{item.icon}</span><span className="overview-module-copy"><b>{item.label}</b><small>{item.detail}</small></span><span className="overview-module-arrow">↗</span>
                     </button>
@@ -192,7 +190,7 @@ export default function Home() {
               </section>
 
               <section className="overview-box overview-goals">
-                <div className="overview-box-head"><div><div className="control-eyebrow">03 / TODAY'S GOALS</div><h2>Direction for today</h2></div><span className="overview-box-index">LIFE</span></div>
+                <div className="overview-box-head"><div><div className="control-eyebrow">03 / TODAY&#39;S GOALS</div><h2>Direction for today</h2></div><span className="overview-box-index">LIFE</span></div>
                 <div className="overview-status-mark">◎</div>
                 <b className="overview-empty-title">Goal tracking lives in Life</b>
                 <p>Keep goals and progress in their dedicated workspace. This panel will surface verified priorities here without copying the full goal list.</p>
