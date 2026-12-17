@@ -125,14 +125,11 @@ export default function Home() {
   }
 
   const today = new Date();
-  const hour = today.getHours();
-  const greeting = hour < 12 ? "Good morning" : hour < 17 ? "Good afternoon" : "Good evening";
   const dateLabel = new Intl.DateTimeFormat("en", { weekday: "long", day: "numeric", month: "long", year: "numeric" }).format(today);
   const current = modules.find((item) => item.id === active) ?? modules[0];
   const blueprint = active !== "overview" && active !== "life" ? moduleBlueprints[active as BlueprintId] : null;
   const spark = sparks[(dayIndex(today) + sparkOffset) % sparks.length];
   const openTasks = focusTasks.filter((task) => !task.done);
-  const completedTasks = focusTasks.filter((task) => task.done).length;
 
   return (
     <main className="phoenix-shell phoenix-experience">
