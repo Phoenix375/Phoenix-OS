@@ -60,7 +60,7 @@ function dayIndex(date: Date) {
 export default function Home() {
   const [active, setActive] = useState<ModuleId>("overview");
   const [assistantOpen, setAssistantOpen] = useState(false);
-  const [mobileNavOpen, setMobileNavOpen] = useState(false);
+  const [mobileNavOpen, setMobileNavOpen] = useState(false);\n  const [collapsedNav, setCollapsedNav] = useState(false);\n  const [selectedMapNode, setSelectedMapNode] = useState<ModuleId>("life");\n  const [selectedPeriod, setSelectedPeriod] = useState<"30D" | "90D" | "1Y">("90D");
   const [themePreference, setThemePreference] = useState<ThemePreference>("system");
   const [sparkOffset, setSparkOffset] = useState(0);
   const [focusTasks, setFocusTasks] = useState<FocusTaskRecord[]>([]);
@@ -136,7 +136,7 @@ export default function Home() {
 
   return (
     <main className="phoenix-shell phoenix-experience">
-      <aside className={mobileNavOpen ? "sidebar sidebar-open" : "sidebar"}>
+      <aside className={`sidebar${mobileNavOpen ? " sidebar-open" : ""}${collapsedNav ? " sidebar-collapsed" : ""}`}>
         <a className="brand" href="#" onClick={(event) => { event.preventDefault(); setActive("overview"); setMobileNavOpen(false); }}>
           <span className="brand-symbol"><span>✳</span></span>
           <span className="brand-copy"><strong>PHOENIX</strong><small>PERSONAL OPERATING SYSTEM</small></span>
@@ -159,86 +159,82 @@ export default function Home() {
 
       <section className="main-shell">
         <header className="topbar phoenix-topbar">
-          <div className="topbar-left"><button className="mobile-menu" onClick={() => setMobileNavOpen(!mobileNavOpen)} aria-label="Toggle navigation" aria-expanded={mobileNavOpen} aria-controls="phoenix-primary-navigation">☰</button><span className="top-context">PHOENIX <i>/</i> {current.label.toUpperCase()}</span></div>
+          <div className="topbar-left"><button className="nav-collapse-toggle" type="button" onClick={()=>setCollapsedNav((value)=>!value)} aria-label={collapsedNav?"Expand navigation":"Collapse navigation"} title={collapsedNav?"Expand navigation":"Collapse navigation"}>☷</button><button className="mobile-menu" onClick={() => setMobileNavOpen(!mobileNavOpen)} aria-label="Toggle navigation" aria-expanded={mobileNavOpen} aria-controls="phoenix-primary-navigation">☰</button><span className="top-context">PHOENIX <i>/</i> {current.label.toUpperCase()}</span></div>
           <div className="topbar-right"><span className="system-status"><i /> DEVELOPER PREVIEW · AUTH PAUSED</span><span className="top-date">{dateLabel}</span><button type="button" className="theme-toggle" onClick={cycleTheme} aria-label={`Appearance is ${themePreference}. Switch appearance.`} title="Cycle appearance: System, Light, Dark"><span aria-hidden="true">{themePreference === "dark" ? "☾" : themePreference === "light" ? "☀" : "◐"}</span><span className="theme-toggle-label">{themePreference === "system" ? "System" : themePreference === "light" ? "Light" : "Dark"}</span><span className="theme-toggle-caret" aria-hidden="true">⌄</span></button><button className="top-ai" onClick={() => setAssistantOpen(true)}><span>✳</span> Phoenix Command</button></div>
         </header>
 
         <div className="page-content phoenix-content">
           {active === "overview" ? (
             <>
-              <section className="command-hero">
-                <div className="command-hero-copy">
-                  <div className="command-kicker"><span className="command-live-dot" /> PERSONAL CONTROL PLANE <i>/</i> SYSTEM OVERVIEW</div>
-                  <h1>{greeting}, <em>Phoenix.</em></h1>
-                  <p>One control surface for your goals, resources, knowledge and decisions. See the system state, understand the dependencies, then decide what moves next.</p>
-                  <div className="command-hero-meta"><span><b>LOCAL TIME</b>{today.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}</span><span><b>OPERATING MODE</b>OWNER PREVIEW</span><span><b>DATE INDEX</b>{dateLabel}</span></div>
-                </div>
-                <div className="command-hero-mark"><div className="command-mark-orbit orbit-a" /><div className="command-mark-orbit orbit-b" /><div className="command-mark-core">✳</div><span>PHOENIX<br/>PERSONAL OS</span><small>CONTROL PLANE / 01</small></div>
+              <section className="intel-heading">
+                <div><div className="intel-kicker"><span className="command-live-dot" /> PERSONAL INTELLIGENCE / OVERVIEW</div><h1>Your world, <em>in perspective.</em></h1><p>Cross-domain relationships, strategic signals and changes that deserve your attention.</p></div>
+                <div className="intel-heading-meta"><span>{dateLabel}</span><span>OWNER-CONTROLLED CONTEXT</span></div>
               </section>
 
-              <section className="daily-spark command-spark" aria-label="Daily Phoenix Spark">
-                <div className="spark-emblem">✧</div><div className="spark-copy"><div className="spark-label"><span>THE PHOENIX SPARK</span><i>/</i><span>{spark.type}</span></div><h2>{spark.message}</h2><p>{spark.note}</p><span className="spark-category">A DAILY MOMENT OF PERSPECTIVE</span></div><button type="button" className="spark-refresh" onClick={() => setSparkOffset((value) => value + 1)} aria-label="Show another Phoenix Spark">↻</button>
-              </section>
-
-              <section className="system-metrics" aria-label="System summary">
-                <article className="system-metric"><span>ARCHITECTURE</span><strong>07 <i>domains</i></strong><small>One shared personal workspace</small><div className="metric-track"><i style={{width:"100%"}} /></div></article>
-                <article className="system-metric"><span>INTEGRATIONS</span><strong>00 <i>verified</i></strong><small>External data sources not yet validated</small><div className="metric-track"><i style={{width:"0%"}} /></div></article>
-                <article className="system-metric"><span>AI RUNTIME</span><strong>OFFLINE</strong><small>Provider and permission layer pending</small><div className="metric-state"><i /> NOT CONNECTED</div></article>
-                <article className="system-metric"><span>FOCUS QUEUE</span><strong>{focusState === "ready" ? String(openTasks.length).padStart(2,"0") : "—"} <i>open</i></strong><small>{focusState === "ready" ? `${completedTasks} completed in your current list` : "Awaiting authenticated workspace data"}</small><div className="metric-state"><i /> {focusState === "ready" ? "SESSION DATA AVAILABLE" : "NOT VERIFIED"}</div></article>
-              </section>
-
-              <div className="control-grid">
-                <div className="control-main">
-                  <section className="control-panel domain-panel">
-                    <div className="control-panel-head"><div><div className="control-eyebrow">01 / DOMAIN TOPOLOGY</div><h2>Your seven operating domains</h2><p>Each domain owns its workflows and records. Shared intelligence works across approved interfaces—not by duplicating private module data.</p></div><span className="control-code">SYS.DOMAIN.MAP</span></div>
-                    <div className="domain-matrix">
+              <section className="intel-map-panel">
+                <div className="intel-panel-head"><div><div className="control-eyebrow">01 / PERSONAL INTELLIGENCE MAP</div><h2>Connected life system</h2><p>Explore the relationships between your domains. Connections remain illustrative until supported by verified shared data.</p></div><div className="intel-map-controls"><button type="button" className={selectedPeriod === "30D" ? "intel-chip active" : "intel-chip"} onClick={() => setSelectedPeriod("30D")}>30D</button><button type="button" className={selectedPeriod === "90D" ? "intel-chip active" : "intel-chip"} onClick={() => setSelectedPeriod("90D")}>90D</button><button type="button" className={selectedPeriod === "1Y" ? "intel-chip active" : "intel-chip"} onClick={() => setSelectedPeriod("1Y")}>1Y</button></div></div>
+                <div className="intel-map-layout">
+                  <div className="intel-graph-wrap">
+                    <svg className="intel-graph" viewBox="0 0 720 390" role="img" aria-label="Interactive map of Phoenix OS life domains">
+                      <defs><radialGradient id="phoenixCoreGlow"><stop offset="0%" stopColor="#b7a5ff" stopOpacity=".38"/><stop offset="100%" stopColor="#8b79d6" stopOpacity="0"/></radialGradient></defs>
+                      <circle cx="360" cy="190" r="125" className="intel-orbit orbit-one"/><circle cx="360" cy="190" r="174" className="intel-orbit orbit-two"/><circle cx="360" cy="190" r="218" className="intel-orbit orbit-three"/>
+                      <path d="M360 190 L360 48 M360 190 L570 105 M360 190 L570 290 M360 190 L360 345 M360 190 L150 290 M360 190 L150 105" className="intel-edge core-edge"/>
+                      <path d="M360 48 L570 105 L570 290 L360 345 L150 290 L150 105 Z M150 105 L570 290 M570 105 L150 290" className="intel-edge secondary-edge"/>
+                      <circle cx="360" cy="190" r="76" fill="url(#phoenixCoreGlow)"/>
+                      <g className="intel-core"><circle cx="360" cy="190" r="42"/><text x="360" y="186" textAnchor="middle">✳</text><text x="360" y="204" textAnchor="middle" className="core-label">PHOENIX</text></g>
                       {[
-                        {id:"academics",code:"ACD",layer:"KNOWLEDGE SYSTEM",state:"INTEGRATION PENDING",tone:"violet",role:"Courses, learning plans, assessments and academic progress.",dependency:"NEXORA · ACADEMIC SOURCE OF TRUTH"},
-                        {id:"finance",code:"FIN",layer:"RESOURCE SYSTEM",state:"NOT CONNECTED",tone:"green",role:"Cash flow, budgets, obligations, assets and financial decisions.",dependency:"OWNER-VERIFIED ACCOUNTS"},
-                        {id:"career",code:"CAR",layer:"OPPORTUNITY SYSTEM",state:"NOT CONNECTED",tone:"blue",role:"Skills, work, applications, projects and career direction.",dependency:"PROFILE · SKILLS · OPPORTUNITIES"},
-                        {id:"personal",code:"PER",layer:"IDENTITY SYSTEM",state:"FOUNDATION",tone:"rose",role:"Personal knowledge, reflection, preferences and long-term growth.",dependency:"OWNER-CONTROLLED MEMORY"},
-                        {id:"life",code:"LIF",layer:"EXECUTION SYSTEM",state:focusState === "ready" ? "WORKSPACE AVAILABLE" : "SESSION NOT VERIFIED",tone:"teal",role:"Goals, priorities, habits, routines and everyday commitments.",dependency:"FOCUS LIST · PERSISTENCE TEST PENDING"},
-                        {id:"analytics",code:"ANL",layer:"INTELLIGENCE SYSTEM",state:"AWAITING DATA",tone:"amber",role:"Cross-domain patterns, trends, progress and decision signals.",dependency:"AUTHORISED DOMAIN EVENTS"},
-                        {id:"overview",code:"OVR",layer:"CONTROL PLANE",state:"ACTIVE VIEW",tone:"slate",role:"System-wide briefing, context, prioritisation and navigation.",dependency:"READ-ONLY AGGREGATION"}
-                      ].map((domain) => (
-                        <button type="button" className={`domain-row domain-${domain.tone}`} key={domain.id} onClick={() => setActive(domain.id as ModuleId)} aria-label={`Open ${domain.id} workspace`}>
-                          <span className="domain-code">{domain.code}</span>
-                          <span className="domain-description"><b>{modules.find((m) => m.id === domain.id)?.label}</b><small>{domain.layer}</small><span>{domain.role}</span><i>{domain.dependency}</i></span>
-                          <span className="domain-status"><i />{domain.state}</span>
-                          <span className="domain-open">↗</span>
-                        </button>
-                      ))}
-                    </div>
-                    <div className="panel-footnote"><span>OWNERSHIP MODEL</span> MODULE-OWNED DATA <b>→</b> PERMISSION-SCOPED SERVICES <b>→</b> PHOENIX INTELLIGENCE</div>
-                  </section>
+                        {id:"academics",x:360,y:48,label:"ACADEMICS",code:"ACD"},
+                        {id:"finance",x:570,y:105,label:"FINANCE",code:"FIN"},
+                        {id:"career",x:570,y:290,label:"CAREER",code:"CAR"},
+                        {id:"life",x:360,y:345,label:"LIFE",code:"LIF"},
+                        {id:"personal",x:150,y:290,label:"PERSONAL",code:"PER"},
+                        {id:"analytics",x:150,y:105,label:"ANALYTICS",code:"ANL"}
+                      ].map((node) => <g key={node.id} className={selectedMapNode===node.id?"intel-node selected":"intel-node"} role="button" tabIndex={0} aria-label={"Inspect "+node.label} onClick={()=>setSelectedMapNode(node.id)} onKeyDown={(event)=>{if(event.key==="Enter"||event.key===" "){event.preventDefault();setSelectedMapNode(node.id);}}}><circle cx={node.x} cy={node.y} r="26" className="node-hit"/><circle cx={node.x} cy={node.y} r="17" className="node-core"/><text x={node.x} y={node.y+4} textAnchor="middle">{node.code}</text><text x={node.x} y={node.y+39} textAnchor="middle" className="node-label">{node.label}</text></g>)}
+                    </svg>
+                    <div className="intel-map-legend"><span><i className="legend-core"/> Intelligence core</span><span><i className="legend-node"/> Domain node</span><span><i className="legend-edge"/> Conceptual relationship</span></div>
+                  </div>
+                  <aside className="intel-map-inspector">
+                    <div className="control-eyebrow">MAP INSPECTOR / {selectedPeriod}</div><h3>{modules.find((item)=>item.id===selectedMapNode)?.label ?? "Life system"}</h3>
+                    <p>{selectedMapNode==="academics"?"Learning activity and academic commitments. NEXORA remains the assessment source of truth.":selectedMapNode==="finance"?"Financial records and obligations. No financial account is currently verified as connected.":selectedMapNode==="career"?"Skills, opportunities and professional commitments. No external opportunity feed is connected.":selectedMapNode==="life"?"Goals and daily execution. The Life module owns the actionable focus list.":selectedMapNode==="personal"?"Owner-controlled personal context, reflections and preferences.":selectedMapNode==="analytics"?"Cross-domain analysis built from authorised and validated domain events.":"Phoenix coordinates context across the seven domain workspaces."}</p>
+                    <div className="inspector-divider"/><span className="inspector-label">EVIDENCE STATE</span><b className="inspector-state">RELATIONSHIPS NOT YET VERIFIED</b><small>Map topology is a navigable domain model. No causal or performance relationship is being asserted.</small>
+                    <button type="button" className="panel-action panel-action-wide" onClick={()=>setActive(selectedMapNode as ModuleId)}>OPEN DOMAIN ↗</button>
+                  </aside>
+                </div>
+              </section>
 
-                  <section className="control-panel architecture-panel">
-                    <div className="control-panel-head"><div><div className="control-eyebrow">02 / SYSTEM ARCHITECTURE</div><h2>How Phoenix operates</h2><p>A modular monolith with explicit boundaries, shared platform services and controlled cross-domain access.</p></div><span className="control-code">SYS.RUNTIME.FLOW</span></div>
-                    <div className="architecture-flow">
-                      <div className="architecture-node"><span>01</span><b>EXPERIENCE LAYER</b><small>Web · responsive UI · voice/text surface</small></div><div className="architecture-arrow">↓</div>
-                      <div className="architecture-node architecture-shared"><span>02</span><b>SHARED PLATFORM</b><small>Identity · consent · permissions · event contracts</small></div><div className="architecture-arrow">↓</div>
-                      <div className="architecture-split"><div className="architecture-node"><span>03A</span><b>DOMAIN SERVICES</b><small>Academics · Finance · Career · Personal · Life</small></div><div className="architecture-node"><span>03B</span><b>INTELLIGENCE SERVICES</b><small>Context retrieval · analytics · AI orchestration</small></div></div><div className="architecture-arrow">↓</div>
-                      <div className="architecture-node architecture-data"><span>04</span><b>DATA &amp; INTEGRATION PLANE</b><small>Supabase · NEXORA contract · external connectors · audit trail</small></div>
-                    </div>
-                    <div className="architecture-guardrails"><div><b>DATA OWNERSHIP</b><span>Source systems retain authority over their records.</span></div><div><b>AI PERMISSIONS</b><span>Context access is scoped; consequential actions require approval.</span></div><div><b>ANALYTICS</b><span>Derived views never become a competing source of truth.</span></div></div>
+              <div className="intel-lower-grid">
+                <div className="intel-primary-stack">
+                  <section className="control-panel intel-signals">
+                    <div className="control-panel-head"><div><div className="control-eyebrow">02 / STRATEGIC SIGNALS</div><h2>What deserves interpretation?</h2><p>High-value cross-domain findings only. Signals will appear when source data and comparison history support them.</p></div><span className="control-code">SIGNAL.ENGINE</span></div>
+                    <div className="intel-empty-state"><span className="empty-state-glyph">⌁</span><div><b>AWAITING VERIFIED DOMAIN EVENTS</b><p>Phoenix has not yet received enough authorised cross-domain history to identify reliable patterns, anomalies or trajectory changes.</p></div><span className="evidence-tag">NO SYNTHETIC INSIGHTS</span></div>
                   </section>
-
-                  <section className="control-panel focus-command-panel">
-                    <div className="control-panel-head"><div><div className="control-eyebrow">03 / EXECUTION QUEUE</div><h2>Attention and commitments</h2><p>Your actionable priorities—not a fabricated activity feed.</p></div><button type="button" className="panel-action" onClick={() => setActive("life")}>OPEN LIFE ↗</button></div>
-                    {focusState === "loading" ? <div className="queue-empty">Loading authenticated focus data…</div> : focusState === "unavailable" ? <div className="queue-empty"><b>DATA ACCESS UNVERIFIED</b><span>Focus items are hidden until the private workspace can confirm the current session.</span></div> : openTasks.length ? <div className="queue-list">{openTasks.slice(0,5).map((task,index) => <div className="queue-item" key={task.id}><span>{String(index+1).padStart(2,"0")}</span><b>{task.title}</b><small>OWNER PRIORITY</small><i>OPEN</i></div>)}</div> : <div className="queue-empty"><b>NO OPEN COMMITMENTS IN THE CURRENT LIST</b><span>Add priorities in Life to populate the execution queue.</span></div>}
+                  <section className="control-panel intel-timeline">
+                    <div className="control-panel-head"><div><div className="control-eyebrow">03 / TEMPORAL INTELLIGENCE</div><h2>Change over time</h2><p>A shared timeline of significant events, decisions and commitments—not a duplicate activity feed.</p></div><span className="control-code">TIME.SERIES</span></div>
+                    <div className="intel-time-axis"><div><i/><b>PAST</b><small>Historical records</small></div><div><i/><b>PRESENT</b><small>Current verified state</small></div><div><i/><b>EMERGING</b><small>Upcoming commitments</small></div></div>
+                    <div className="intel-timeline-empty">Historical baselines and event contracts are not yet available. Timeline analysis will activate when source history is connected.</div>
+                  </section>
+                  <section className="control-panel intel-decisions">
+                    <div className="control-panel-head"><div><div className="control-eyebrow">04 / DECISION &amp; DEPENDENCY INTELLIGENCE</div><h2>Decisions with wider impact</h2><p>Surface choices that affect multiple domains, including dependencies and evidence.</p></div><span className="control-code">IMPACT.GRAPH</span></div>
+                    <div className="intel-decision-row"><span className="decision-index">01</span><div><b>Cross-domain decision analysis</b><small>Requires approved decision records and linked domain dependencies.</small></div><span className="evidence-tag">NOT CONNECTED</span></div>
+                    <div className="intel-decision-row"><span className="decision-index">02</span><div><b>Conflict and constraint detection</b><small>Requires shared calendar and commitment data.</small></div><span className="evidence-tag">NOT CONNECTED</span></div>
                   </section>
                 </div>
-
-                <aside className="control-aside">
-                  <section className="control-panel telemetry-panel"><div className="control-eyebrow">04 / RUNTIME TELEMETRY</div><h2>System status</h2><p>Environment and service readiness. Statuses below describe the current build, not assumed production capabilities.</p><div className="telemetry-list">
-                    <div><span>APPLICATION</span><b className="status-ok">● PREVIEW BUILD</b></div><div><span>AUTHENTICATION</span><b className="status-paused">● PAUSED FOR OWNER PREVIEW</b></div><div><span>DATABASE INTROSPECTION</span><b className="status-unknown">● NOT VERIFIED</b></div><div><span>AI PROVIDER</span><b className="status-off">● NOT CONNECTED</b></div><div><span>VOICE RUNTIME</span><b className="status-off">● NOT CONNECTED</b></div><div><span>EXTERNAL CONNECTORS</span><b className="status-off">● NOT VERIFIED</b></div><div><span>PRODUCTION RELEASE</span><b className="status-paused">● NOT AUTHORISED</b></div>
-                  </div><div className="telemetry-footer"><span>ENVIRONMENT</span><b>VERCEL PREVIEW / FEATURE BRANCH</b></div></section>
-
-                  <section className="control-panel provenance-panel"><div className="control-eyebrow">05 / DATA GOVERNANCE</div><h2>Trust and provenance</h2><p>Every future insight must be traceable to a source, a permission and a timestamp.</p><div className="provenance-stack"><div><span className="provenance-index">A</span><span><b>Source attribution</b><small>Identify the originating module or connector.</small></span></div><div><span className="provenance-index">B</span><span><b>Consent boundary</b><small>Respect the owner&apos;s access and sharing choices.</small></span></div><div><span className="provenance-index">C</span><span><b>Freshness metadata</b><small>Show when records were last synchronised.</small></span></div><div><span className="provenance-index">D</span><span><b>Auditability</b><small>Record sensitive reads and approved actions.</small></span></div></div><div className="provenance-note">NO SYNTHETIC METRICS <i>·</i> NO SILENT DATA SHARING</div></section>
-
-                  <section className="control-panel command-panel"><div className="control-eyebrow">06 / PHOENIX COMMAND</div><h2>Intelligence layer</h2><div className="command-runtime"><div className="runtime-orb">✳</div><div><b>FOUNDATION ONLY</b><small>Model provider not configured</small></div></div><p>Future capabilities will include retrieval across approved domains, personal memory, planning, tool orchestration and human-approved execution.</p><button type="button" className="panel-action panel-action-wide" onClick={() => setAssistantOpen(true)}>INSPECT PHOENIX COMMAND ↗</button></section>
-
-                  <section className="control-panel principle-panel"><div className="control-eyebrow">SYSTEM INVARIANT</div><blockquote>Intelligence may recommend. The owner remains in control.</blockquote><span>PHOENIX OS / GOVERNANCE RULE 001</span></section>
+                <aside className="intel-side-stack">
+                  <section className="control-panel phoenix-orb-panel">
+                    <div className="control-eyebrow">PHOENIX INTELLIGENCE / ACCESS</div>
+                    <button type="button" className="phoenix-orb-button" onClick={()=>setAssistantOpen(true)} aria-label="Open dedicated Phoenix AI workspace"><span className="phoenix-orb-halo"/><span className="phoenix-orb-ring"/><span className="phoenix-orb-core">✳</span></button>
+                    <h2>Phoenix Command</h2><p>Open the dedicated intelligence workspace to investigate, reason and plan.</p>
+                    <button type="button" className="panel-action panel-action-wide" onClick={()=>setAssistantOpen(true)}>ENTER PHOENIX AI ↗</button>
+                    <div className="orb-capabilities"><span>TEXT INTERACTION</span><span>VOICE-READY DESIGN</span></div>
+                  </section>
+                  <section className="control-panel intel-attention">
+                    <div className="control-eyebrow">05 / ATTENTION QUEUE</div><h2>Requires your attention</h2>
+                    {focusState==="loading"?<p>Checking the current Life focus list…</p>:focusState==="unavailable"?<p>Private focus data is unavailable in this preview session.</p>:openTasks.length?<><p>Open commitments from Life. The source list remains in its owning module.</p>{openTasks.slice(0,3).map((task,index)=><div className="intel-attention-item" key={task.id}><span>{String(index+1).padStart(2,"0")}</span><b>{task.title}</b></div>)}<button type="button" className="panel-action panel-action-wide" onClick={()=>setActive("life")}>REVIEW IN LIFE ↗</button></>:<p>No open commitments are available in the current focus list.</p>}
+                  </section>
+                  <section className="control-panel intel-spark">
+                    <div className="control-eyebrow">06 / PHOENIX SPARK · {spark.type}</div><div className="spark-emblem">✧</div><h2>{spark.message}</h2><p>{spark.note}</p><button type="button" className="spark-refresh" onClick={()=>setSparkOffset((value)=>value+1)} aria-label="Show another Phoenix Spark">↻ NEW PERSPECTIVE</button>
+                  </section>
+                  <section className="intel-integrity"><span>INTELLIGENCE INTEGRITY</span><b>Evidence before inference.</b><small>Every future insight must identify its source, freshness, confidence and permission boundary.</small></section>
                 </aside>
               </div>
               <footer className="page-footer"><span>PHOENIX OS <b>·</b> PERSONAL CONTROL PLANE</span><span>SEVEN DOMAINS <i>·</i> MODULAR ARCHITECTURE <i>·</i> OWNER CONTROLLED</span></footer>
