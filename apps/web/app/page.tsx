@@ -93,7 +93,7 @@ export default function Home() {
     return () => { activeRequest = false; };
   }, []);
 
-  function cycleTheme() {
+  useEffect(() => {\n    if (!assistantOpen && !mobileNavOpen) return;\n    function handleEscape(event: KeyboardEvent) {\n      if (event.key === "Escape") {\n        setAssistantOpen(false);\n        setMobileNavOpen(false);\n      }\n    }\n    window.addEventListener("keydown", handleEscape);\n    return () => window.removeEventListener("keydown", handleEscape);\n  }, [assistantOpen, mobileNavOpen]);\n\n  function cycleTheme() {
     const next: ThemePreference = themePreference === "system" ? "light" : themePreference === "light" ? "dark" : "system";
     window.localStorage.setItem("phoenix-theme", next);
     setThemePreference(next);
@@ -117,7 +117,7 @@ export default function Home() {
           <span className="brand-copy"><strong>PHOENIX</strong><small>PERSONAL OPERATING SYSTEM</small></span>
         </a>
         <div className="side-label">YOUR LIFE</div>
-        <nav className="side-nav" aria-label="Main navigation">
+        <nav id="phoenix-primary-navigation" className="side-nav" aria-label="Main navigation">
           {modules.map((item) => (
             <button key={item.id} type="button" className={active === item.id ? "side-link selected" : "side-link"} data-domain={item.id} aria-current={active === item.id ? "page" : undefined} title={item.label} onClick={() => { setActive(item.id); setMobileNavOpen(false); }}>
               <span className="side-icon" aria-hidden="true">{item.icon}</span><span>{item.label}</span>
@@ -134,7 +134,7 @@ export default function Home() {
 
       <section className="main-shell">
         <header className="topbar phoenix-topbar">
-          <div className="topbar-left"><button className="mobile-menu" onClick={() => setMobileNavOpen(!mobileNavOpen)} aria-label="Toggle navigation">☰</button><span className="top-context">PHOENIX <i>/</i> {current.label.toUpperCase()}</span></div>
+          <div className="topbar-left"><button className="mobile-menu" onClick={() => setMobileNavOpen(!mobileNavOpen)} aria-label="Toggle navigation" aria-expanded={mobileNavOpen} aria-controls="phoenix-primary-navigation">☰</button><span className="top-context">PHOENIX <i>/</i> {current.label.toUpperCase()}</span></div>
           <div className="topbar-right"><span className="system-status"><i /> DEVELOPER PREVIEW · AUTH PAUSED</span><span className="top-date">{dateLabel}</span><button type="button" className="theme-toggle" onClick={cycleTheme} aria-label={`Appearance is ${themePreference}. Switch appearance.`} title="Cycle appearance: System, Light, Dark"><span aria-hidden="true">{themePreference === "dark" ? "☾" : themePreference === "light" ? "☀" : "◐"}</span><span className="theme-toggle-label">{themePreference === "system" ? "System" : themePreference === "light" ? "Light" : "Dark"}</span><span className="theme-toggle-caret" aria-hidden="true">⌄</span></button><button className="top-ai" onClick={() => setAssistantOpen(true)}><span>✳</span> Phoenix Command</button></div>
         </header>
 
@@ -183,8 +183,8 @@ export default function Home() {
         </div>
       </section>
 
-      {assistantOpen && <div className="assistant-scrim" onClick={() => setAssistantOpen(false)}><section className="assistant-window" onClick={(event) => event.stopPropagation()} aria-label="Phoenix Personal AI">
-        <div className="assistant-top"><div className="assistant-identity"><span className="assistant-orb">✳</span><div><strong>Phoenix <i>Personal AI</i></strong><small>YOUR PERSONAL INTELLIGENCE</small></div></div><button onClick={() => setAssistantOpen(false)} aria-label="Close Phoenix AI">×</button></div>
+      {assistantOpen && <div className="assistant-scrim" onClick={() => setAssistantOpen(false)}><section className="assistant-window" role="dialog" aria-modal="true" aria-labelledby="phoenix-assistant-title" onClick={(event) => event.stopPropagation()}>
+        <div className="assistant-top"><div className="assistant-identity"><span className="assistant-orb">✳</span><div><strong id="phoenix-assistant-title">Phoenix <i>Personal AI</i></strong><small>YOUR PERSONAL INTELLIGENCE</small></div></div><button onClick={() => setAssistantOpen(false)} aria-label="Close Phoenix AI">×</button></div>
         <div className="assistant-content"><div className="assistant-presence"><div className="presence-ring"><span>✳</span></div><div className="presence-caption"><span>PERSONAL TWIN INTERFACE</span><b>FOUNDATION MODE</b></div></div><div className="overline">A NEW KIND OF PERSONAL AI</div><h2>Built to understand<br/><em>your whole world.</em></h2><p>Phoenix is designed to become your owner-controlled digital twin — learning from the information you choose to share, connecting your domains, and helping you take action.</p><div className="capability-list"><div><span>01</span><b>Personal memory</b><small>Knowledge that compounds</small></div><div><span>02</span><b>Connected intelligence</b><small>Context across your domains</small></div><div><span>03</span><b>Approved actions</b><small>Assistance with your permission</small></div></div><div className="connection-notice"><i /> AI SERVICE NOT CONNECTED YET. THIS PREVIEW DOES NOT SEND YOUR DATA.</div></div>
         <div className="assistant-bottom"><div className="disabled-compose">Your Personal AI connection is being prepared… <span>↑</span></div><small>OWNER-CONTROLLED MEMORY <b>·</b> PERMISSION-BASED ACTIONS</small></div>
       </section></div>}
