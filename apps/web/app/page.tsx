@@ -165,81 +165,80 @@ export default function Home() {
 
         <div className="page-content phoenix-content">
           {active === "overview" ? (
-            <>
-              <section className="intel-heading">
-                <div><div className="intel-kicker"><span className="command-live-dot" /> PERSONAL INTELLIGENCE / OVERVIEW</div><h1>Your world, <em>in perspective.</em></h1><p>Cross-domain relationships, strategic signals and changes that deserve your attention.</p></div>
-                <div className="intel-heading-meta"><span>{dateLabel}</span><span>OWNER-CONTROLLED CONTEXT</span></div>
-              </section>
-
-              <section className="intel-map-panel">
-                <div className="intel-panel-head"><div><div className="control-eyebrow">01 / PERSONAL INTELLIGENCE MAP</div><h2>Connected life system</h2><p>Explore the relationships between your domains. Connections remain illustrative until supported by verified shared data.</p></div><div className="intel-map-controls"><button type="button" className={selectedPeriod === "30D" ? "intel-chip active" : "intel-chip"} onClick={() => setSelectedPeriod("30D")}>30D</button><button type="button" className={selectedPeriod === "90D" ? "intel-chip active" : "intel-chip"} onClick={() => setSelectedPeriod("90D")}>90D</button><button type="button" className={selectedPeriod === "1Y" ? "intel-chip active" : "intel-chip"} onClick={() => setSelectedPeriod("1Y")}>1Y</button></div></div>
-                <div className="intel-map-layout">
-                  <div className="intel-graph-wrap">
-                    <svg className="intel-graph" viewBox="0 0 720 390" role="img" aria-label="Interactive map of Phoenix OS life domains">
-                      <defs><radialGradient id="phoenixCoreGlow"><stop offset="0%" stopColor="#b7a5ff" stopOpacity=".38"/><stop offset="100%" stopColor="#8b79d6" stopOpacity="0"/></radialGradient></defs>
-                      <circle cx="360" cy="190" r="125" className="intel-orbit orbit-one"/><circle cx="360" cy="190" r="174" className="intel-orbit orbit-two"/><circle cx="360" cy="190" r="218" className="intel-orbit orbit-three"/>
-                      <path d="M360 190 L360 48 M360 190 L570 105 M360 190 L570 290 M360 190 L360 345 M360 190 L150 290 M360 190 L150 105" className="intel-edge core-edge"/>
-                      <path d="M360 48 L570 105 L570 290 L360 345 L150 290 L150 105 Z M150 105 L570 290 M570 105 L150 290" className="intel-edge secondary-edge"/>
-                      <circle cx="360" cy="190" r="76" fill="url(#phoenixCoreGlow)"/>
-                      <g className="intel-core"><circle cx="360" cy="190" r="42"/><text x="360" y="186" textAnchor="middle">✳</text><text x="360" y="204" textAnchor="middle" className="core-label">PHOENIX</text></g>
-                      {[
-                        {id:"academics",x:360,y:48,label:"ACADEMICS",code:"ACD"},
-                        {id:"finance",x:570,y:105,label:"FINANCE",code:"FIN"},
-                        {id:"career",x:570,y:290,label:"CAREER",code:"CAR"},
-                        {id:"life",x:360,y:345,label:"LIFE",code:"LIF"},
-                        {id:"personal",x:150,y:290,label:"PERSONAL",code:"PER"},
-                        {id:"analytics",x:150,y:105,label:"ANALYTICS",code:"ANL"}
-                      ].map((node) => <g key={node.id} className={selectedMapNode===node.id?"intel-node selected":"intel-node"} role="button" tabIndex={0} aria-label={"Inspect "+node.label} onClick={()=>setSelectedMapNode(node.id as ModuleId)} onKeyDown={(event)=>{if(event.key==="Enter"||event.key===" "){event.preventDefault();setSelectedMapNode(node.id as ModuleId);}}}><circle cx={node.x} cy={node.y} r="26" className="node-hit"/><circle cx={node.x} cy={node.y} r="17" className="node-core"/><text x={node.x} y={node.y+4} textAnchor="middle">{node.code}</text><text x={node.x} y={node.y+39} textAnchor="middle" className="node-label">{node.label}</text></g>)}
-                    </svg>
-                    <div className="intel-map-legend"><span><i className="legend-core"/> Intelligence core</span><span><i className="legend-node"/> Domain node</span><span><i className="legend-edge"/> Conceptual relationship</span></div>
-                  </div>
-                  <aside className="intel-map-inspector">
-                    <div className="control-eyebrow">MAP INSPECTOR / {selectedPeriod}</div><h3>{modules.find((item)=>item.id===selectedMapNode)?.label ?? "Life system"}</h3>
-                    <p>{selectedMapNode==="academics"?"Learning activity and academic commitments. NEXORA remains the assessment source of truth.":selectedMapNode==="finance"?"Financial records and obligations. No financial account is currently verified as connected.":selectedMapNode==="career"?"Skills, opportunities and professional commitments. No external opportunity feed is connected.":selectedMapNode==="life"?"Goals and daily execution. The Life module owns the actionable focus list.":selectedMapNode==="personal"?"Owner-controlled personal context, reflections and preferences.":selectedMapNode==="analytics"?"Cross-domain analysis built from authorised and validated domain events.":"Phoenix coordinates context across the seven domain workspaces."}</p>
-                    <div className="inspector-divider"/><span className="inspector-label">EVIDENCE STATE</span><b className="inspector-state">RELATIONSHIPS NOT YET VERIFIED</b><small>Map topology is a navigable domain model. No causal or performance relationship is being asserted.</small>
-                    <button type="button" className="panel-action panel-action-wide" onClick={()=>setActive(selectedMapNode as ModuleId)}>OPEN DOMAIN ↗</button>
-                  </aside>
+            <section className="overview-board" aria-label="Phoenix OS overview dashboard">
+              <section className="overview-box overview-modules">
+                <div className="overview-box-head"><div><div className="control-eyebrow">01 / YOUR MODULES</div><h2>Life domains</h2></div><span className="overview-box-index">NAVIGATE</span></div>
+                <div className="overview-module-list">
+                  {modules.slice(1).map((item,index)=>(
+                    <button type="button" className="overview-module-link" key={item.id} onClick={()=>setActive(item.id)}>
+                      <span className="overview-module-icon">{item.icon}</span><span className="overview-module-copy"><b>{item.label}</b><small>{item.detail}</small></span><span className="overview-module-arrow">↗</span>
+                    </button>
+                  ))}
                 </div>
               </section>
 
-              <div className="intel-lower-grid">
-                <div className="intel-primary-stack">
-                  <section className="control-panel intel-signals">
-                    <div className="control-panel-head"><div><div className="control-eyebrow">02 / STRATEGIC SIGNALS</div><h2>What deserves interpretation?</h2><p>High-value cross-domain findings only. Signals will appear when source data and comparison history support them.</p></div><span className="control-code">SIGNAL.ENGINE</span></div>
-                    <div className="intel-empty-state"><span className="empty-state-glyph">⌁</span><div><b>AWAITING VERIFIED DOMAIN EVENTS</b><p>Phoenix has not yet received enough authorised cross-domain history to identify reliable patterns, anomalies or trajectory changes.</p></div><span className="evidence-tag">NO SYNTHETIC INSIGHTS</span></div>
-                  </section>
-                  <section className="control-panel intel-timeline">
-                    <div className="control-panel-head"><div><div className="control-eyebrow">03 / TEMPORAL INTELLIGENCE</div><h2>Change over time</h2><p>A shared timeline of significant events, decisions and commitments—not a duplicate activity feed.</p></div><span className="control-code">TIME.SERIES</span></div>
-                    <div className="intel-time-axis"><div><i/><b>PAST</b><small>Historical records</small></div><div><i/><b>PRESENT</b><small>Current verified state</small></div><div><i/><b>EMERGING</b><small>Upcoming commitments</small></div></div>
-                    <div className="intel-timeline-empty">Historical baselines and event contracts are not yet available. Timeline analysis will activate when source history is connected.</div>
-                  </section>
-                  <section className="control-panel intel-decisions">
-                    <div className="control-panel-head"><div><div className="control-eyebrow">04 / DECISION &amp; DEPENDENCY INTELLIGENCE</div><h2>Decisions with wider impact</h2><p>Surface choices that affect multiple domains, including dependencies and evidence.</p></div><span className="control-code">IMPACT.GRAPH</span></div>
-                    <div className="intel-decision-row"><span className="decision-index">01</span><div><b>Cross-domain decision analysis</b><small>Requires approved decision records and linked domain dependencies.</small></div><span className="evidence-tag">NOT CONNECTED</span></div>
-                    <div className="intel-decision-row"><span className="decision-index">02</span><div><b>Conflict and constraint detection</b><small>Requires shared calendar and commitment data.</small></div><span className="evidence-tag">NOT CONNECTED</span></div>
-                  </section>
+              <section className="overview-box overview-controls">
+                <div className="overview-box-head"><div><div className="control-eyebrow">02 / GLOBAL CONTROL DECK</div><h2>Workspace controls</h2></div><span className="overview-box-index">SYSTEM</span></div>
+                <div className="overview-control-grid">
+                  <div><span>LOCAL DATE</span><b>{dateLabel}</b></div>
+                  <div><span>ACTIVE SPACE</span><b>{current.label}</b></div>
+                  <div><span>APPEARANCE</span><b>{themePreference === "system" ? "System adaptive" : themePreference === "light" ? "Light mode" : "Dark mode"}</b></div>
+                  <div><span>ACCESS STATE</span><b>Developer preview</b></div>
                 </div>
-                <aside className="intel-side-stack">
-                  <section className="control-panel phoenix-orb-panel">
-                    <div className="control-eyebrow">PHOENIX INTELLIGENCE / ACCESS</div>
-                    <button type="button" className="phoenix-orb-button" onClick={()=>setAssistantOpen(true)} aria-label="Open dedicated Phoenix AI workspace"><span className="phoenix-orb-halo"/><span className="phoenix-orb-ring"/><span className="phoenix-orb-core">✳</span></button>
-                    <h2>Phoenix Command</h2><p>Open the dedicated intelligence workspace to investigate, reason and plan.</p>
-                    <button type="button" className="panel-action panel-action-wide" onClick={()=>setAssistantOpen(true)}>ENTER PHOENIX AI ↗</button>
-                    <div className="orb-capabilities"><span>TEXT INTERACTION</span><span>VOICE-READY DESIGN</span></div>
-                  </section>
-                  <section className="control-panel intel-attention">
-                    <div className="control-eyebrow">05 / ATTENTION QUEUE</div><h2>Requires your attention</h2>
-                    {focusState==="loading"?<p>Checking the current Life focus list…</p>:focusState==="unavailable"?<p>Private focus data is unavailable in this preview session.</p>:openTasks.length?<><p>Open commitments from Life. The source list remains in its owning module.</p>{openTasks.slice(0,3).map((task,index)=><div className="intel-attention-item" key={task.id}><span>{String(index+1).padStart(2,"0")}</span><b>{task.title}</b></div>)}<button type="button" className="panel-action panel-action-wide" onClick={()=>setActive("life")}>REVIEW IN LIFE ↗</button></>:<p>No open commitments are available in the current focus list.</p>}
-                  </section>
-                  <section className="control-panel intel-spark">
-                    <div className="control-eyebrow">06 / PHOENIX SPARK · {spark.type}</div><div className="spark-emblem">✧</div><h2>{spark.message}</h2><p>{spark.note}</p><button type="button" className="spark-refresh" onClick={()=>setSparkOffset((value)=>value+1)} aria-label="Show another Phoenix Spark">↻ NEW PERSPECTIVE</button>
-                  </section>
-                  <section className="intel-integrity"><span>INTELLIGENCE INTEGRITY</span><b>Evidence before inference.</b><small>Every future insight must identify its source, freshness, confidence and permission boundary.</small></section>
-                </aside>
+                <div className="overview-control-actions">
+                  <button type="button" className="panel-action" onClick={cycleTheme}>CHANGE APPEARANCE ↗</button>
+                  <button type="button" className="panel-action" onClick={()=>setAssistantOpen(true)}>OPEN PHOENIX COMMAND ↗</button>
+                </div>
+              </section>
+
+              <section className="overview-box overview-goals">
+                <div className="overview-box-head"><div><div className="control-eyebrow">03 / TODAY'S GOALS</div><h2>Direction for today</h2></div><span className="overview-box-index">LIFE</span></div>
+                <div className="overview-status-mark">◎</div>
+                <b className="overview-empty-title">Goal tracking lives in Life</b>
+                <p>Keep goals and progress in their dedicated workspace. This panel will surface verified priorities here without copying the full goal list.</p>
+                <button type="button" className="panel-action panel-action-wide" onClick={()=>setActive("life")}>OPEN LIFE GOALS ↗</button>
+              </section>
+
+              <section className="overview-box overview-profile">
+                <div className="overview-box-head"><div><div className="control-eyebrow">04 / YOUR SPACE</div><h2>Identity & system</h2></div><span className="overview-box-index">OWNER</span></div>
+                <div className="overview-profile-card"><div className="overview-avatar">P</div><div><b>Personal workspace</b><small>Owner-controlled environment</small></div></div>
+                <div className="overview-system-rows">
+                  <div><span>WORKSPACE</span><b>Developer preview</b></div>
+                  <div><span>AUTHENTICATION</span><b className="overview-warning">Paused for preview</b></div>
+                  <div><span>DATA CONTROL</span><b>Owner-scoped design</b></div>
+                </div>
+                <div className="overview-profile-actions"><button type="button" onClick={cycleTheme}>Appearance settings <span>↗</span></button><button type="button" onClick={()=>setActive("personal")}>Personal profile <span>↗</span></button></div>
+              </section>
+
+              <section className="overview-box overview-phoenix">
+                <div className="overview-box-head"><div><div className="control-eyebrow">05 / PHOENIX AI</div><h2>Your intelligence hub</h2></div><span className="overview-box-index">CORE</span></div>
+                <div className="overview-ai-content">
+                  <div className="overview-ai-orb"><span>✳</span><i/><i/></div>
+                  <div className="overview-ai-copy"><div className="overview-ai-kicker">PERSONAL DIGITAL TWIN</div><h3>One intelligence.<br/><em>Your whole world.</em></h3><p>Phoenix is the intelligence layer across your domains. Open its dedicated space to explore, reason and plan with your context.</p><button type="button" className="primary-action" onClick={()=>setAssistantOpen(true)}>Enter Phoenix AI <span>↗</span></button></div>
+                </div>
+                <div className="overview-ai-foot"><span>TEXT INTERACTION</span><span>VOICE-READY DESIGN</span><span>OWNER-CONTROLLED</span></div>
+              </section>
+
+              <div className="overview-lower">
+                <section className="overview-box overview-daily">
+                  <div className="overview-box-head"><div><div className="control-eyebrow">06 / DAILY PHOENIX MESSAGE</div><h2>{spark.type.toLowerCase()} for today</h2></div><span className="overview-box-index">SPARK</span></div>
+                  <div className="overview-daily-mark">✧</div><h3>{spark.message}</h3><p>{spark.note}</p>
+                  <button type="button" className="panel-action" onClick={()=>setSparkOffset(value=>value+1)}>NEW DAILY PERSPECTIVE ↻</button>
+                </section>
+                <section className="overview-box overview-briefing">
+                  <div className="overview-box-head"><div><div className="control-eyebrow">07 / LIFE BRIEFING</div><h2>What matters now</h2></div><span className="overview-box-index">BRIEF</span></div>
+                  <div className="overview-briefing-date"><b>{dateLabel}</b><span>PERSONAL OPERATING CONTEXT</span></div>
+                  <p>Your Life workspace remains the source of truth for goals and commitments. Phoenix Overview will bring forward only verified changes, dependencies and decisions that need a wider view.</p>
+                  <div className="overview-briefing-state"><i/> {focusState==="loading" ? "Checking Life context" : focusState==="unavailable" ? "Life context unavailable in this preview" : "Life focus context checked"}</div>
+                </section>
               </div>
-              <footer className="page-footer"><span>PHOENIX OS <b>·</b> PERSONAL CONTROL PLANE</span><span>SEVEN DOMAINS <i>·</i> MODULAR ARCHITECTURE <i>·</i> OWNER CONTROLLED</span></footer>
-            </>
-          ) : active === "life" ? (
+
+              <section className="overview-box overview-upcoming">
+                <div className="overview-box-head"><div><div className="control-eyebrow">08 / UPCOMING & ATTENTION</div><h2>Needs your attention</h2></div><span className="overview-box-index">QUEUE</span></div>
+                {focusState==="loading" ? <p className="overview-muted">Checking your Life focus list…</p> : focusState==="unavailable" ? <p className="overview-muted">Your private focus data is unavailable in this preview session.</p> : openTasks.length ? <><p className="overview-muted">Open commitments from Life, shown here as a short attention queue.</p><div className="overview-upcoming-list">{openTasks.slice(0,4).map((task,index)=><div key={task.id}><span>{String(index+1).padStart(2,"0")}</span><b>{task.title}</b></div>)}</div><button type="button" className="panel-action panel-action-wide" onClick={()=>setActive("life")}>REVIEW ALL IN LIFE ↗</button></> : <p className="overview-muted">No open commitments are currently available to surface.</p>}
+              </section>
+            </section>
+           : active === "life" ? (
             <section className="module-workspace"><div className="module-breadcrumb">PHOENIX LIFE / YOUR LIFE</div><div className="overline">GOALS <span>/</span> HABITS <span>/</span> ROUTINES</div><h1>Your life, <em>in motion.</em></h1><p className="module-intro">A practical space for the commitments and priorities that shape your days.</p><FocusList /></section>
           ) : (
             <section className="module-workspace module-view module-blueprint" data-domain={active}>
