@@ -88,6 +88,10 @@ Supabase reports no recorded migrations. The repository has no existing SQL or m
 
 The Supabase CLI v3 migration workflow should be used when a local runtime is available. In particular, CLI v3 defaults database commands to local and uses `--remote` explicitly for hosted targets; do not link this audit environment to the live project or run a remote push.
 
+
+
+**Migration-file provenance:** the Supabase CLI was not installed in this execution environment, so the timestamped migration file was committed directly rather than generated with `supabase migration new`. The filename follows the standard timestamp/name convention, but CLI-level migration validation remains outstanding; regenerate or validate it with the pinned CLI when the local toolchain is available.
+
 ## 7. Risks and review points
 
 1. **Baseline adoption risk:** the live project has no migration history. This baseline is for a clean local database only; it must not be pushed to the existing live project as-is.
