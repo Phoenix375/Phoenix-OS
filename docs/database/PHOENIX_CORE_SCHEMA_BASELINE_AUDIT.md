@@ -5,7 +5,7 @@
 **Source branch:** `build/phoenix-os-foundation`  
 **Source commit inspected:** `d03adc1f8a7fb6aec005bcbf3a3f575740575b57`  
 **Database:** Supabase project `Phoenix-growth-os` (`qnupjgwzyxindriqfmlr`)  
-**Mode:** Read-only live inspection; no database writes or migration-history changes.
+**Mode:** Initial read-only inspection (2026-12-30); follow-up security remediation applied 2027-01-02 (see Sections 9–10).
 
 ## Executive result
 
@@ -147,3 +147,19 @@ The migration:
 - No clean disposable PostgreSQL execution or authenticated application journey test has yet been performed. The live catalog and advisor checks verify metadata and privileges, not complete runtime behaviour.
 
 The baseline's seven-table grant statements have been corrected to grant only row-level CRUD to `authenticated` and full backend access to `service_role`; no anonymous table access is granted.
+
+
+## 10. GitHub repository protection — 2027-01-02
+
+A branch metadata check found that the repository's `main` branch is not protected and required status checks are disabled. The working database baseline branch is also unprotected. This is a repository governance/security gap: changes can reach the default branch without a required pull-request review or passing CI gate.
+
+The connected GitHub toolset does not expose a branch-protection/ruleset write operation, so no protection settings were changed.
+
+**Required manual configuration before production work:**
+- Protect `main` with pull requests required; prohibit direct pushes and force pushes.
+- Require the relevant CI checks (lint, typecheck, build, automated tests and database migration validation) once those checks exist and report stable names.
+- Require branch to be up to date before merge where practical.
+- Restrict branch deletion and force pushes.
+- Keep emergency bypass limited to the repository owner and document its use.
+
+Do not require an approval count that cannot be satisfied by the current reviewer arrangement. Add independent review (Claude or another human reviewer) to the release process instead.
