@@ -124,6 +124,8 @@ A follow-up read-only review expanded the privilege inventory to all 21 public t
 
 **Applied migration:** `20270102125655` — `20270102130000_security_hardening_public_api`.
 
+Migration file: `supabase/migrations/20270102125655_20270102130000_security_hardening_public_api.sql`.
+
 The migration:
 - Revoked all table privileges from `anon` on all existing public tables.
 - Removed `TRUNCATE`, `REFERENCES`, `TRIGGER` and `MAINTAIN` from `authenticated`, preserving normal `SELECT`, `INSERT`, `UPDATE` and `DELETE`.
