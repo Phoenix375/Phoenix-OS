@@ -116,3 +116,34 @@ The Supabase CLI v3 migration workflow should be used when a local runtime is av
 - Live schema evidence: Supabase catalog introspection queries run read-only on 2026-12-30.
 - Application consumer: `apps/web/app/actions/focus.ts`
 - Supabase client configuration: `apps/web/lib/supabase/client.ts`, `server.ts`, `middleware.ts`
+
+
+## 9. Security remediation addendum — 2027-01-02
+
+A follow-up read-only review expanded the privilege inventory to all 21 public tables and all eight academic trigger functions. All 21 tables had RLS enabled and owner-scoped authenticated policies. However, the observed grants were broader than required.
+
+**Applied migration:** `20270102125655` — `20270102130000_security_hardening_public_api`.
+
+The migration:
+- Revoked all table privileges from `anon` on all existing public tables.
+- Removed `TRUNCATE`, `REFERENCES`, `TRIGGER` and `MAINTAIN` from `authenticated`, preserving normal `SELECT`, `INSERT`, `UPDATE` and `DELETE`.
+- Pinned all eight academic trigger functions to an empty `search_path`.
+- Changed the two trigger-only `SECURITY DEFINER` functions to `SECURITY INVOKER`.
+- Revoked direct function execution from `PUBLIC`, `anon` and `authenticated` for the eight trigger functions.
+- Hardened default privileges for future public objects created by `postgres`.
+
+**Post-migration verification:**
+- 21 public tables remain; all 21 have RLS enabled.
+- Zero public tables are accessible to `anon` through the checked table privileges.
+- Zero public tables retain the removed elevated table privileges for `authenticated`.
+- All eight academic triggers remain enabled.
+- All eight trigger functions are now `SECURITY INVOKER` with an empty search path.
+- The Supabase security issue list now contains only `auth_leaked_password_protection`.
+
+**Known platform limitations and remaining action:**
+- The Supabase organization is on the Free plan. Supabase documents leaked-password protection as Pro-and-above; no plan upgrade or cost was authorised.
+- The connected database role is `postgres` and is not a member of `supabase_admin`; managed default ACLs owned by `supabase_admin` were not changed. Application migrations should create objects as `postgres` and specify explicit grants.
+- No table data, RLS policies, academic ownership, trigger definitions, or NEXORA records were changed.
+- No clean disposable PostgreSQL execution or authenticated application journey test has yet been performed. The live catalog and advisor checks verify metadata and privileges, not complete runtime behaviour.
+
+The baseline's seven-table grant statements have been corrected to grant only row-level CRUD to `authenticated` and full backend access to `service_role`; no anonymous table access is granted.
