@@ -132,7 +132,7 @@ The migration:
 - Pinned all eight academic trigger functions to an empty `search_path`.
 - Changed the two trigger-only `SECURITY DEFINER` functions to `SECURITY INVOKER`.
 - Revoked direct function execution from `PUBLIC`, `anon` and `authenticated` for the eight trigger functions.
-- Hardened default privileges for future public objects created by `postgres`.
+- Hardened `postgres` default privileges: future public tables/sequences are least-privilege, public-schema functions receive no default execution for API roles, and the global default `PUBLIC EXECUTE` grant is revoked for all future functions created by `postgres` (future functions require explicit grants in every schema).
 
 **Post-migration verification:**
 - 21 public tables remain; all 21 have RLS enabled.
