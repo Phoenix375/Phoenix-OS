@@ -143,8 +143,20 @@ CREATE POLICY "Users manage their own weekly reviews"
   USING (auth.uid() = user_id)
   WITH CHECK (auth.uid() = user_id);
 
--- Reproduce the current table-level grants. RLS policies remain the row-level
--- authorization boundary; anon has no matching policy and therefore no row access.
+-- Least-privilege Data API grants.
+-- No anonymous policies exist; anon receives no access to private user tables.
+-- Authenticated users receive only row-level CRUD, constrained by the owner policies.
+-- service_role retains its privileged backend access.
+GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE
+  public.bible_reflections,
+  public.custom_bible_plans,
+  public.daily_reviews,
+  public.diary_entries,
+  public.goal_plans,
+  public.user_app_settings,
+  public.weekly_reviews
+TO authenticated;
+
 GRANT ALL PRIVILEGES ON TABLE
   public.bible_reflections,
   public.custom_bible_plans,
@@ -153,4 +165,4 @@ GRANT ALL PRIVILEGES ON TABLE
   public.goal_plans,
   public.user_app_settings,
   public.weekly_reviews
-TO anon, authenticated, service_role;
+TO service_role;
